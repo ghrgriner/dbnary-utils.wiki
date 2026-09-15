@@ -1,6 +1,6 @@
 Users may notice that some example queries provided at the [DBnary online access page](https://kaiko.getalp.org/about-dbnary/online-access/) use PREFIX statements, and some do not. Nevertheless, the ones without PREFIX statements seem to work just fine. Why is that?
 
-[For example, compare the 'Counting all available translations to French' and the 'Counting translations to Bambara by source language' at the above link.]
+For example, compare the queries 'Counting all available translations to French' and 'Counting translations to Bambara by source language' at the above link.
 
 ### Answer
 
