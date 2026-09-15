@@ -2,13 +2,14 @@ How are translations extracted?
 
 ## Answer
 
-We'll answer this at a high-level with reference to the English-language Wiktionary. For exact details, the user will have to inspect the extractor code or query the DBnary authors. 
+We'll answer this at a high-level with reference to the English-language Wiktionary. For exact details, the user will have to inspect the extractor code or query the DBnary authors. The description here is mostly from inspecting the extractor code. A high-level description of
+the data model is also given in the [DBnary manuscript](http://www.semantic-web-journal.net/system/files/swj648.pdf).
 
 Translations are only counted in page sections with title 'Translations'. The code extracts translations from wikitext templates named 't+', 't-', 'tø', 't', 't-check', 't+check', 't-simple', 'tt', or 'tt+'.
 
 The language of the translation is extracted from the first template parameter. The second parameter (the translation) cannot be the empty string. Usage information is in the third template parameter with any other parameters concatenated.
 
-If the page has a lot of translations, the translations (usually for the whole page) are put on a new page whose page name ends in '/translations'. Translations from this page are extracted when the 'see translation subpage' template is encountered. To avoid double-counting, the translation only from a specific section of the page are extracted. If the 'section link' template is encountered, templates are extracted from a user-specified page (which need not have the page name 'headword/translations').
+If the Wiktionary page has a lot of translations, the translations (usually for the whole page) are moved to a new Wiktionary page for performance reasons. The new page name ends in '/translations'. Translations from this other page are extracted when the 'see translation subpage' template is encountered. To avoid double-counting, the translation only from a specific section of the page are extracted. If the 'section link' template is encountered, templates are extracted from a user-specified page (which need not have the page name 'headword/translations').
 
 ## Comments
 
@@ -17,4 +18,4 @@ If the page has a lot of translations, the translations (usually for the whole p
 * It looks like any usage provided in a 'q' ('qualifier') template next to the translation is not extracted. We suspect this is a more frequent way of specifying usage information than as an additional parameter to the translation template. We suppose one problem with implementing this is that the qualifier is next to the translation template rather than embedded in it, but in practice, using commas to
 delimit sets of translation and qualifier templates would probably be better than nothing.
 
-* Language information is redundantly specified in a translation table entry. (We call a 'translation table entry' the content between the '{{trans-top}}' and '{{trans-bottom}}' parameter which creates a box that can be expanded to give all the translations for a given gloss.) The language is specified usually next to the bullet in plain text. For example, the 'German' row in the translation table entry for one sense of 'light bulb' is '* German: {{t+|de|Glühbirne|f}}, {{t+|de|Glühlampe|f}}, {{t+|de|Birne|f}}'. DBnary ignores the plain text language name next to the bullet. Note that the text next to the bullet also sometimes contains information other than the language, such as the script for languages where more than one script is used.
+* Language information is redundantly specified in a translation table entry. (We call a 'translation table entry' the content between the '{{trans-top}}' and '{{trans-bottom}}' parameter which creates a box that can be expanded to give all the translations for a given gloss.) The language is specified usually next to the bullet in plain text. For example, the 'German' row in the translation table entry for one sense of 'light bulb' is '* German: {{t+|de|Glühbirne|f}}, {{t+|de|Glühlampe|f}}, {{t+|de|Birne|f}}'. DBnary ignores the plain text language name next to the bullet. Note that the text next to the bullet also sometimes contains information other than the language, such as the script for languages where more than one script is used, and this is also ignored by the extractor.
