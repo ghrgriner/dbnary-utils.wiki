@@ -4,7 +4,8 @@ How are lexical entries and their senses extracted? Recall lexical entries are r
 
 We'll answer this at a high-level. For exact details, the user will have to inspect the extractor code or query the DBnary authors. The description here is mostly from running test queries. A high-level description of the data model is also given in the [DBnary manuscript](http://www.semantic-web-journal.net/system/files/swj648.pdf). However, this description looks to be out-of-date (see below), and we haven't completely figured out via code inspection how the extraction works. (TBD: check later publications for up-to-date info.)
 
-The original paper states 'each lexical entry corresponds to one lemma, one etymology, and one part of speech'. We think this is more accurately stated as for each page, each lexical entry corresponds to one language, one etymology, and one part of speech (with the caveat that we're not sure if all languages are extracted).
+The original paper states 'each lexical entry corresponds to one lemma, one etymology, and one part of speech'. We think this is more accurately stated as for each page, each lexical entry corresponds to one language, one etymology, and one part of speech (with the caveat that we're not sure if all languages are extracted and creation of lexical entries for pages whose only sense is an inflectional form
+appears to be Wiktionary dependent).
 
 ### Lexical entries may be extracted that are not in the language of the Wiktionary
 
@@ -50,11 +51,11 @@ The English Wiktionary page for 'cabinets' (whose only definition is the plural 
 
 The above may be unintentional, as checking the German Wiktionary by modifying the above queries for 'Bücher' (noun) and 'arbeitete' (verb) does not give lexical entries in `dbnary-deu:___de_dbnary_dataset`.
 
-Similarly, in the Russian Wiktionary, 'книги' does not yield a Russian noun lexical entry, even though it is an inflectional form (e.g., nominative plural) of 'книга' ('book'). This is likely because there is no page for 'книги', as the Russian Wiktionary apparently does not create pages for each inflectional form. Similarly 'читал' (masculine past singular of 'to read') generates a lexical entry in the English and Swedish 'exolex' datasets, but not in the Russian dataset.
+Similarly, in the Russian Wiktionary, 'книги' does not yield a Russian noun lexical entry, even though it is an inflectional form (e.g., nominative plural) of 'книга' ('book'). It's worth noting there is no page for 'книги', as the Russian Wiktionary apparently does not create pages for each inflectional form. Similarly 'читал' (masculine past singular of 'to read') generates a lexical entry in the English and Swedish 'exolex' datasets, but not in the Russian dataset.
 
 ### Extraction of senses
 
-Returning to only the English Wiktionary, sense attributes for each lexical entry are extracted from the numbered list of definitions nested inside the part of speech section. We observe that 'cabinets', 'rafted', and 'Bücher' do not have sense attributes assigned (even though they have a numbered item to indicate the entry is a plural form or verb form, as appropriate, so we conclude senses are omitted for lexical entries for inflectional forms. However, it isn't clear where in the extractor code this exclusion occurs. 
+Returning to only the English Wiktionary, sense attributes for each lexical entry are extracted from the numbered list of definitions nested inside the part of speech section. We observe that 'cabinets', 'rafted', 'böcker', and 'Bücher' do not have sense attributes assigned (even though they have a numbered item to indicate the entry is a plural form or verb form, as appropriate, so we conclude senses are omitted for lexical entries for inflectional forms. However, it isn't clear where in the extractor code this exclusion occurs. 
 
 ## Dashboard Counts
 
@@ -62,7 +63,7 @@ The dashboard counts for 'Lexemes' counts lexical entries only in the 'same-lang
 
 ## Comments
 
-* Comparing the dashboard 'Lexeme' counts between Wiktionaries should be done with caution, because inflectional forms may or may not be pages in the Wiktionary, which means they may or may not become lexical entries.
+* Comparing the dashboard 'Lexeme' counts between Wiktionaries should be done with caution, because inflectional forms may or may not be pages in the Wiktionary, which means they may or may not become lexical entries. The same caveat applies to any counts of the `exolex` datasets.
 
 * Comparing the DBnary dashboard 'Lexeme' counts with Wikidata lexeme counts should be done with caution for the same reason, as the inflectional forms will be grouped under one lexeme in Wikidata.
 
