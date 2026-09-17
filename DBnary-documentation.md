@@ -1,4 +1,4 @@
-At various places in this repository, we remark that we're not sure where something is specified in the documentation. It's therefore worth listing what DBnary documentation we are aware of.
+At various places in this repository, we remark that we're not sure where something is specified in the DBnary documentation. It's therefore worth listing what DBnary documentation we are aware of.
 
 * [DBnary website](https://kaiko.getalp.org/about-dbnary)
   * [Publications page](https://kaiko.getalp.org/about-dbnary/publications) - lists 6 publications and 1 presentation between 2012 and 2017. Note that there have been other publications since then not listed here.
