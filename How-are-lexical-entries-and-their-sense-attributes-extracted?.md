@@ -2,7 +2,7 @@ How are lexical entries extracted? Here, we are referring to objects in the data
 
 ## Answer
 
-We'll answer this at a high-level with reference to the English-language Wiktionary. For exact details, the user will have to inspect the extractor code or query the DBnary authors. The description here is mostly from inspecting the extractor code. A high-level description of
+We'll answer this at a high-level with reference to the English-language Wiktionary. For exact details, the user will have to inspect the extractor code or query the DBnary authors. The description here is mostly from running test queries. A high-level description of
 the data model is also given in the [DBnary manuscript](http://www.semantic-web-journal.net/system/files/swj648.pdf). However, this description looks to be out-of-date (see below), and we haven't completely figured out via code inspection how the extraction works. (TBD: check later publications for up-to-date info.)
 
 The original paper states that French lexical data is only extracted from the French-language Wiktionary, but this appears to no longer be true.
