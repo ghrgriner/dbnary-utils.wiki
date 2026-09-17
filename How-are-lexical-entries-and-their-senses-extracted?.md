@@ -4,6 +4,8 @@ How are lexical entries and their senses extracted? Recall lexical entries are r
 
 We'll answer this at a high-level. For exact details, the user will have to inspect the extractor code or query the DBnary authors. The description here is mostly from running test queries. A high-level description of the data model is also given in the [DBnary manuscript](http://www.semantic-web-journal.net/system/files/swj648.pdf). However, this description looks to be out-of-date (see below), and we haven't completely figured out via code inspection how the extraction works. (TBD: check later publications for up-to-date info.)
 
+The original paper states 'each lexical entry corresponds to one lemma, one etymology, and one part of speech'. We think this is more accurately stated as for each page, each lexical entry corresponds to one language, one etymology, and one part of speech (with the caveat that we're not sure if all languages are extracted).
+
 ### Lexical entries may be extracted that are not in the language of the Wiktionary
 
 The manuscript linked above states that French lexical data is only extracted from the French-language Wiktionary, but this appears to no longer be true. Instead, it looks like for each extracted Wiktionary two lexica are created. One lexicon has lexical entries for the language of the Wiktionary. The other lexicon (sometimes) has lexical entries for other languages. We say 'sometimes' because for 13 of the Wiktionaries, the second lexicon has no lexical entries even in cases when the Wiktionary has foreign-language entries. The below query (given on the [Online Access page](https://kaiko.getalp.org/about-dbnary/online-access/)) returns the (currently) 56 lexica in the database.
@@ -44,9 +46,11 @@ Similarly, replacing 'livre' with 'كتاب' in the above queries and 'fr' with 
 
 ### Inflectional forms may be lexical entries
 
-The original paper states 'each lexical entry corresponds to one lemma, one etymology, and one part of speech'. We think this is more accurately stated as for each page, each lexical entry corresponds to one language, one etymology, and one part of speech (with the caveat that we're not sure if all languages are extracted). We omit 'lemma' from the definition after observing that the page for 'cabinets' (whose only definition is the plural of 'cabinet') does yield an English noun lexical entry (in the `dbnary-eng:___en_dbnary_exolex_dataset`). Similarly, 'rafted' (whose only definition is the past and participle of 'raft') yields an English verb lexical entry in the same lexicon. We also checked another Wiktionary (the German Wiktionary) and verified that 'Bücher' (whose only definition is various plural forms of 'Buch') yields a German lexical entry in the `dbnary-deu:___de_dbnary_exolex_dataset`. Note that 'cabinets', 'rafted', and 'Bücher' are all page names in their respective Wiktionaries.
+The English Wiktionary page for 'cabinets' (whose only definition is the plural of 'cabinet') does yield an English noun lexical entry (in `dbnary-eng:___en_dbnary_dataset`). Similarly, 'rafted' (whose only definition is the past and participle of 'raft') yields an English verb lexical entry in the same lexicon. Similarly, 'böcker' in the Swedish Wiktionary gives an Swedish noun lexical entry (`dbnary-swe:___sv_dbnary_dataset`)
 
-In the Russian Wiktionary, 'книги' does not yield a Russian noun lexical entry, even though it is an inflectional form (e.g., nominative plural) of 'книга' ('book'). This is likely because there is no page for 'книги', as the Russian Wiktionary apparently does not create pages for each inflectional form. Similarly 'читал' (masculine past singular of 'to read') generates a lexical entry in the English and Swedish 'exolex' datasets, but not in the Russian dataset.
+The above may be unintentional, as checking the German Wiktionary by modifying the above queries for 'Bücher' (noun) and 'arbeitete' (verb) does not give lexical entries in `dbnary-deu:___de_dbnary_dataset`.
+
+Similarly, in the Russian Wiktionary, 'книги' does not yield a Russian noun lexical entry, even though it is an inflectional form (e.g., nominative plural) of 'книга' ('book'). This is likely because there is no page for 'книги', as the Russian Wiktionary apparently does not create pages for each inflectional form. Similarly 'читал' (masculine past singular of 'to read') generates a lexical entry in the English and Swedish 'exolex' datasets, but not in the Russian dataset.
 
 ### Extraction of senses
 
