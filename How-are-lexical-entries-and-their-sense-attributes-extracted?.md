@@ -31,4 +31,8 @@ Returning to only the English Wiktionary, sense attributes for each lexical entr
 
 ## Comments
 
-* TBD
+* TBD: Need to check if 'Lexeme' counts in dashboard include the foreign language terms.
+
+* TBD: need to check if the 'Lexemes' column on dashboard is counting lexical entries. As noted above, this means it is counting inflectional forms for Wiktionaries where these forms have their own page (and otherwise it's not counting them). This also means different things are being counted than when WIktionary is counting lexemes, because for Wiktionary, inflectional forms don't get their own lexeme.
+
+* We can probably count lemmas by counting lexical entries with at least one sense attribute
