@@ -1,4 +1,4 @@
-How are translations extracted?
+How are translations extracted? Here, we are referring to objects in the database of class `dbnary:Translation`.
 
 ## Answer
 
