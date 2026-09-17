@@ -4,23 +4,33 @@ How are lexical entries and their senses extracted? Recall lexical entries are r
 
 We'll answer this at a high-level. For exact details, the user will have to inspect the extractor code or query the DBnary authors. The description here is mostly from running test queries. A high-level description of the data model is also given in the [DBnary manuscript](http://www.semantic-web-journal.net/system/files/swj648.pdf). However, this description looks to be out-of-date (see below), and we haven't completely figured out via code inspection how the extraction works. (TBD: check later publications for up-to-date info.)
 
-The manuscript linked above states that French lexical data is only extracted from the French-language Wiktionary, but this appears to no longer be true. Instead, it looks like for each extracted Wiktionary two lexica are created. One lexicon has lexical entries for the language of the Wiktionary. The other lexicon (sometimes) has lexical entries for other languages. We say 'sometimes' because for 13 of the Wiktionaries, the second lexicon has no lexical entries. For example, the below query (given on the [Online Access page](https://kaiko.getalp.org/about-dbnary/online-access/)) returns the (currently) 56 lexica in the database.
+### Lexical entries may be extracted that are not in the language of the Wiktionary
+
+The manuscript linked above states that French lexical data is only extracted from the French-language Wiktionary, but this appears to no longer be true. Instead, it looks like for each extracted Wiktionary two lexica are created. One lexicon has lexical entries for the language of the Wiktionary. The other lexicon (sometimes) has lexical entries for other languages. We say 'sometimes' because for 13 of the Wiktionaries, the second lexicon has no lexical entries even in cases when the Wiktionary has foreign-language entries. The below query (given on the [Online Access page](https://kaiko.getalp.org/about-dbnary/online-access/)) returns the (currently) 56 lexica in the database.
 
     select distinct ?lexicon where {?lexicon a lime:Lexicon}
 
 Note that half of the lexica returned have names ending in `dbnary_dataset` and the other half have names ending in `dbnary_exolex_dataset`.
 It is the latter half that have the lexical entries from other languages.
 
-As another example, consider this query (which can be generated using [Sina Ahmadi's query generator](https://sinaahmadi.github.io/posts/sparql-query-generator-for-lexicographical-data.html)).
+The below query gets the lexical entry counts for each lexicon (for the lexica with entries).
+
+    SELECT ?lexicon
+        (count(?e) as ?ce)
+    WHERE {
+        ?e a ontolex:LexicalEntry.
+        ?lexicon lime:entry ?e.
+    }
+
+As another example, consider this query (similar to that generated using [Sina Ahmadi's query generator](https://sinaahmadi.github.io/posts/sparql-query-generator-for-lexicographical-data.html), a link to which is on the [DBnary Online Access page](https://kaiko.getalp.org/about-dbnary/online-access/)).
 
     SELECT * WHERE {
         VALUES ?label {'livre'@fr}
-        VALUES ?pos {<http://www.lexinfo.net/ontology/2.0/lexinfo#noun>}
         ?lexeme a ontolex:LexicalEntry ;
                 rdfs:label ?label ;
                 ontolex:canonicalForm ?form ;
                 lime:language ?lang ;
-                lexinfo:partOfSpeech ?pos .
+                lexinfo:partOfSpeech lexinfo:noun .
 
     FILTER(?lang = "fr")
     }
@@ -46,8 +56,8 @@ The dashboard counts for 'Lexemes' counts lexical entries only in the 'same-lang
 
 ## Comments
 
-* Comparing the dashboard 'Lexeme' counts between Wiktionaries should be done with caution, because inflectional forms may or may not be included in the Wiktionary.
+* Comparing the dashboard 'Lexeme' counts between Wiktionaries should be done with caution, because inflectional forms may or may not be pages in the Wiktionary, which means they may or may not become lexical entries.
 
 * Comparing the DBnary dashboard 'Lexeme' counts with Wikidata lexeme counts should be done with caution for the same reason, as the inflectional forms will be grouped under one lexeme in Wikidata.
 
-* We can probably count lemmas by counting lexical entries with at least one sense attribute
+* We can probably count lexical entries with at least one sense attribute to get counts that are more comparable across Wiktionaries.
