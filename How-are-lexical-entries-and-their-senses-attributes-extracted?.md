@@ -48,6 +48,8 @@ The original paper states 'each lexical entry corresponds to one lemma, one etym
 
 In the Russian Wiktionary, 'книги' does not yield a Russian noun lexical entry, even though it is an inflectional form (e.g., nominative plural) of 'книга' ('book'). This is likely because there is no page for 'книги', as the Russian Wiktionary apparently does not create pages for each inflectional form. Similarly 'читал' (masculine past singular of 'to read') generates a lexical entry in the English and Swedish 'exolex' datasets, but not in the Russian dataset.
 
+### Extraction of senses
+
 Returning to only the English Wiktionary, sense attributes for each lexical entry are extracted from the numbered list of definitions nested inside the part of speech section. We observe that 'cabinets', 'rafted', and 'Bücher' do not have sense attributes assigned (even though they have a numbered item to indicate the entry is a plural form or verb form, as appropriate, so we conclude senses are omitted for lexical entries for inflectional forms. However, it isn't clear where in the extractor code this exclusion occurs. 
 
 ## Dashboard Counts
