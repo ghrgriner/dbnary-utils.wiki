@@ -4,7 +4,7 @@ At various places in this repository, we remark that we're not sure where someth
   * [Publications page](https://kaiko.getalp.org/about-dbnary/publications) - lists 6 publications and 1 presentation between 2012 and 2017. Note that there have been other publications since then not listed here.
     * A relatively recent publication is: Gilles Sérasset. 2025. [Towards Sense to Sense Linking across DBnary Languages](https://aclanthology.org/2025.ldk-1.32/). In Proceedings of the 5th Conference on Language, Data and Knowledge, pages 318–327, Naples, Italy. Unior Press.
     * But the above publication cites as methods the 2015 paper that we remark elsewhere is a bit out of date. 
-  * [Online access](https://kaiko.getalp.org/about-dbnary/online-access) - this has 14 sample queries on the page and also links to Sina Ahmadi's [query generator](https://sinaahmadi.github.io/posts/sparql-query-generator-for-lexicographical-data.html). Most of the sample queries work. One is incorrectly using `dct:language` instead of now `lime:language`. The error is removed when this is fixed but the query times out.
+  * [Online access](https://kaiko.getalp.org/about-dbnary/online-access) - this has 14 sample queries on the page and also links to Sina Ahmadi's [query generator](https://sinaahmadi.github.io/posts/sparql-query-generator-for-lexicographical-data.html). Most of the sample queries work. One is incorrectly using `dct:language` instead of now `lime:language`. A syntax error is removed when this is fixed but the query times out.
   * [News](https://kaiko.getalp.org/about-dbnary/news) - there are 50 news entries over the last 14 years
 
 * [DBnary repository](https://gitlab.com/gilles.serasset/dbnary)
