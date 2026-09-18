@@ -1,6 +1,6 @@
 How are pages extracted? What are the dashboard counts of vocables (=pages) counting?
 
-== Answer == 
+## Answer
 
 Pages are represented as items of type `dbnary:Page`. This has changed since the 2015 manuscript. At that time they were items of type `dbnary:Vocable`, which was a subclass of `LexicalEntry`. The dashboard still calls them 'Vocables' in the bar graph legends, but these are counts of `dbnary:Page` items.
 
