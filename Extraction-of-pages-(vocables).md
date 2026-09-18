@@ -1,3 +1,7 @@
+How are pages extracted? What are the dashboard counts of vocables (=pages) counting?
+
+== Answer == 
+
 Pages are represented as items of type `dbnary:Page`. This has changed since the 2015 manuscript. At that time they were items of type `dbnary:Vocable`, which was a subclass of `LexicalEntry`. The dashboard still calls them 'Vocables' in the bar graph legends, but these are counts of `dbnary:Page` items.
 
 Pages are items in the database if (1) they contain a `LexicalEntry`; or (2) they are a page in the `Wiktionary:Thesaurus` project (English Wiktionary only). In case (1), the page has attribute `dbnary:describes`. The values of this attribute are the lexical entries extracted. In case (1), it looks like the page is placed in the graphs(s) depending on whether the language of the entry is the Wikipedia language or not.
