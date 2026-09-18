@@ -34,3 +34,9 @@ Below, is a modification of the output of Sina Ahmadi's SPARQL query generator w
     }
 
 You can also inspect the page item associated with a lexical entry by faceted browsing. Click on the entry and then click on the page, which will be in the 'is `dbnary:describes` of' field. Note that items of other types might be in this field besides `dbnary:Page`. 
+
+### Examples
+
+| Page | Comment |
+| :--- | :---    |
+| [dbnary-eng:akimbo](http://kaiko.getalp.org/dbnary/eng/akimbo) | A page in the main namespace and not in the thesaurus |
