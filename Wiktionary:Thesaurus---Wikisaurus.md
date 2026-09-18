@@ -1,0 +1,1 @@
+This page only applies to the English-language Wiktionary. As far as we know there is no similar extraction for any of the other Wiktionaries. (We're also not sure if the other Wiktionaries even have thesaurus pages.)
