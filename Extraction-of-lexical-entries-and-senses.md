@@ -59,13 +59,7 @@ Returning to only the English Wiktionary, sense attributes for each lexical entr
 
 ### Thesaurus entries in English Wiktionary
 
-It looks like thesaurus entries in the English-language Wiktionary are extracted. This is mentioned by Sérasset in [this](https://kaiko.getalp.org/about-dbnary/we-are-handling-thesaurus-entries-in-english-dataset/) news post from 2017. In the post he states these entries are extracted as pages (i.e., `dbnary:Page`) rather than lexical entries (`ontolex:LexicalEntry`). We don't have an example such an extracted page (TBD). 
-
-Note that the project (in Wiktionary) is now called 'Wiktionary:Thesaurus'. It was previously called 'Wikisaurus' and the news post linked above and extractor code refers to it by its old name.
-
-Thesaurus entries in the English Wiktionary are permitted for languages besides English. It's not clear if these are extracted.
-
-There are currently (September 2026) n=2925 English-language thesaurus entries. The languages with the next highest numbers are Chinese with n=2214 and Hindi with n=306 entries. We emphasize these latter counts still refer to the English-language Wiktionary.
+Thesaurus pages in the English-language Wiktionary result in objects of type `dbnary:Page`, not lexical entries. See TBD for details.
 
 ## Dashboard Counts
 
