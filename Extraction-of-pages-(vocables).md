@@ -1,6 +1,7 @@
 Pages are represented as items of type `dbnary:Page`. This has changed since the 2015 manuscript. At that time they were items of type `dbnary:Vocable`, which was a subclass of `LexicalEntry`. The dashboard still calls them 'Vocables' in the bar graph legends, but these are counts of `dbnary:Page` items.
 
-Pages are items in the database if (1) they contain a `LexicalEntry`. In this case, they page is the subject of predicate `dbnary:describes ?lexent`; or (2) they are a page in the `Wiktionary:Thesaurus` project (English Wiktionary only).
+Pages are items in the database if (1) they contain a `LexicalEntry`; or (2) they are a page in the `Wiktionary:Thesaurus` project (English Wiktionary only). In case (1), the page has attribute `dbnary:describes`. The values of this attribute are the lexical entries extracted. In case (1), it looks like the page is placed in the graphs(s) depending on whether the language of the entry is the Wikipedia language or not.
+For example, consider 'bunt' in the English Wikipedia. This has English entries, so `dbnary-eng:bunt` is `dbnary:Page` item in the same-language graph <kaiko.getalp.org/dbnary/eng> and it has other-language entries, so `dbnary-eng:bunt` is `dbnary:Page` item in the other-language graph <kaiko.getalp.org/dbnary/eng_exolex>. The English-language entries from (2) have pages put into the same-language graph.
 
 The naming convention for items of this type is simple. Pages in the main namespace (i.e., having the URL `http://en.wiktionary.org/wiki/foo`) have item name `dbnary-eng:foo` and the URI for this item is `http://kaiko.getalp.org/dbnary/eng/foo`. Spaces in the page name are converted to underscores if necessary. We've not sure about other special characters. For the thesaurus pages, the page `https://en.wiktionary.org/wiki/Thesaurus/foo` is also represented by an item with name `dbnary-eng:foo`. If a page exists in both the main namespace and the thesaurus, only one page item exists. It will have the properties from both the main namespace page and thesaurus page.
 
@@ -42,3 +43,11 @@ You can also inspect the page item associated with a lexical entry by faceted br
 | [dbnary-eng:akimbo](http://kaiko.getalp.org/dbnary/eng/akimbo) | A page in the main namespace and not in the thesaurus. Its only attributes are `rdf:type` and `dbnary:describes` |
 | [dbnary-eng:move_quickly](http://kaiko.getalp.org/dbnary/eng/move_quickly) | A page in the thesaurus but not the main namespace. It does not have the `dbnary:describes` attribute, but it has a number of 'nym' attributes, mostly from its thesaurus page, but also from other pages. | 
 | [dbnary-eng:apex](http://kaiko.getalp.org/dbnary/eng/apex) | A page in the main namespace and the thesaurus. It has the `dbnary:describes` attribute with the lexical entries it describes in the main namespace page and also various 'nym' attributes from the thesaurus page. | 
+
+### Thesaurus pages in other languages
+
+It's hard to tell if these are included or not. We checked four German pages: 'Feigling', 'manchmal', 'sterben', and 'nicht wahr'. The last one had the thesaurus synonyms extracted and the first three did not. The Chinese pages we checked often had the same synonyms in both, so it was hard to tell. (TBD, but this is low priority)
+
+### Dashboard counts
+
+The dashboard counts count the same-language graph. Recall these do include (English language) thesaurus-only pages.
