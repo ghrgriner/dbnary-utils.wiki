@@ -1,0 +1,36 @@
+Pages are represented as items of type `dbnary:Page`. This has changed since the 2015 manuscript. At that time they were items of type `dbnary:Vocable`, which was a subclass of `LexicalEntry`. The dashboard still calls them 'Vocables' in the bar graph legends, but these are counts of `dbnary:Page` items.
+
+Pages are items in the database if (1) they contain a `LexicalEntry`. In this case, they page is the subject of predicate `dbnary:describes ?lexent`; or (2) they are a page in the `Wiktionary:Thesaurus` project (English Wiktionary only).
+
+The naming convention for items of this type is simple. Pages in the main namespace (i.e., having the URL `http://en.wiktionary.org/wiki/foo`) have item name `dbnary-eng:foo` and the URI for this item is `http://kaiko.getalp.org/dbnary/eng/foo`. Spaces in the page name are converted to underscores if necessary. We've not sure about other special characters. For the thesaurus pages, the page `https://en.wiktionary.org/wiki/Thesaurus/foo` is also represented by an item with name `dbnary-eng:foo`. If a page exists in both the main namespace and the thesaurus, only one page item exists. It will have the properties from both the main namespace page and thesaurus page.
+
+Wiktionary pages with names ending in `/translations` do not become `dbnary:Page` items. For example, the translations for the noun form of 'water' are at https://en.wiktionary.org/wiki/water/translations. However, the information for the lexical entries are on the page https://en.wiktionary.org/wiki/water, and hence in the database is it item `dbnary:water` that describes the lexical entries that have the translations as attributes.
+
+Pages don't have the `rdfs:label` property, so they can't be selected using a label like a lexical entry can.
+
+If you want to return one specific page from a query, you can select it using `VALUES` and its item name
+
+    # 'SELECT dbnary-eng:amazing' will give an error
+    SELECT ?item WHERE {
+        VALUES ?item { dbnary-eng:amazing }
+    }
+
+But if the point is to just inspect the contents of a page object you can also just use the URI: http://kaiko.getalp.org/dbnary/eng/example
+
+Below, is a modification of the output of Sina Ahmadi's SPARQL query generator with the page of the lexical entry also returned:
+
+    SELECT * WHERE {
+        VALUES ?label {'book'@en}
+        VALUES ?pos {<http://www.lexinfo.net/ontology/2.0/lexinfo#noun>}
+        ?lexeme a ontolex:LexicalEntry ;
+                rdfs:label ?label ;
+                ontolex:canonicalForm ?form ;
+                lime:language ?lang ;
+                lexinfo:partOfSpeech ?pos .
+        ?page dbnary:describes ?lexeme;
+                    a dbnary:Page.
+
+    FILTER(?lang = "en")
+    }
+
+You can also inspect the page item associated with a lexical entry by faceted browsing. Click on the entry and then click on the page, which will be in the 'is `dbnary:describes` of' field. Note that items of other types might be in this field besides `dbnary:Page`. 
