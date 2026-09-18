@@ -39,4 +39,6 @@ You can also inspect the page item associated with a lexical entry by faceted br
 
 | Page | Comment |
 | :--- | :---    |
-| [dbnary-eng:akimbo](http://kaiko.getalp.org/dbnary/eng/akimbo) | A page in the main namespace and not in the thesaurus |
+| [dbnary-eng:akimbo](http://kaiko.getalp.org/dbnary/eng/akimbo) | A page in the main namespace and not in the thesaurus. Its only attributes are `rdf:type` and `dbnary:describes` |
+| [dbnary-eng:move_quickly](http://kaiko.getalp.org/dbnary/eng/move_quickly) | A page in the thesaurus but not the main namespace. | 
+| [dbnary-eng:apex](http://kaiko.getalp.org/dbnary/eng/apex) | A page in the main namespace and the thesaurus. | 
