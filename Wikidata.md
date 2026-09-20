@@ -13,7 +13,7 @@ Only CC0 data may be uploaded to Wikidata.
 
 Wikidata has usage examples. However, it does not italicize, bold, or otherwise mark the lexeme in the example. (TBD: does it also have author-written usage examples or only citations?)
 
-For the most part, Wikidata has less lexical data than the Wiktionaries. For most languages, a lot less. (TBD: add statistics, which shouldn't be hard to do.)
+For the most part, Wikidata has less lexical data than the Wiktionaries. For most languages, a lot less. See [here](DBnary-(Wiktionary)-vs-Wikidata-Counts) for some counts. 
 
 The dump files from Wikidata can be downloaded, just like those from Wikipedia and Wiktionary. Fortunately, the lexeme data is separate, as
 the dump file size (in September 2026) ranges between 0.5 and 1.5 G, depending on the format. This is for lexemes in all languages. For comparison, the English-language Wiktionary for the same month is 1.9 G.
