@@ -1,8 +1,10 @@
 ## Table 1: Counts of senses, pages, and lexemes in DBnary and Wikidata
 
-All counts below are in 1000s. This is a compilation of the counts on the [DBnary dashboard](https://kaiko.getalp.org/about-dbnary/dashboard/) and [statistics provided on the Wikidata website](https://www.wikidata.org/wiki/Wikidata:Lexicographical_data/Statistics/Counts_of_various_things_by_language) on September 17, 2026.
+The table below gives counts of senses in DBnary and Wikidata, pages in DBnary, and lexemes in Wikidata. All counts below are in 1000s. Since DBnary extracts from Wiktionary, this is also a comparison of Wikidata and the underlying Wiktionaries.
 
-| Language | S DBn | S Wd | RS | P DBn | L Wd | RPL |
+This is a compilation of the counts on the [DBnary dashboard](https://kaiko.getalp.org/about-dbnary/dashboard/) and [statistics provided on the Wikidata website](https://www.wikidata.org/wiki/Wikidata:Lexicographical_data/Statistics/Counts_of_various_things_by_language) on September 17, 2026.
+
+| Language | S DBn | S Wd | RS | P DBn | L Wd | RLP |
 | :--- | --: | --: | --: | --: | --: | --: |
 | Bulgarian | 19 | 0.2 | 1% | 27 | 0.2 | 1% | 
 | Catalan | 577 | 0.3 | 0% | 421 | 0.4 | 0% |
@@ -33,6 +35,14 @@ All counts below are in 1000s. This is a compilation of the counts on the [DBnar
 | Turkish | 370 | 3 | 1% | 218 | 2 | 1% | 
 | Chinese | 204 | 4 | 2% | 201 | 4 | 2% |
 
-L Wd = Lexemes (Wikidata); P DBn = Pages (DBnary); S DBn = Senses (DBnary); S Wd = Senses (Wikidata); RS = Ratio (S Wd / S DBn); RPL = Ratio (P DBn / L Wd)
+L Wd = Lexemes (Wikidata); P DBn = Pages (DBnary); S DBn = Senses (DBnary); S Wd = Senses (Wikidata); RS = Ratio (S Wd / S DBn); RLP = Ratio (L Wd / P DBn)
 
-TBD: We should probably add lexeme counts from DBnary as well. These are probably a closer comparator to Wikidata lexemes since different parts of speech are represented as different lexemes in Wikidata. This table was compiled by hand. We should write a SPARQL query to extract the data from both graphs.
+### Future work?
+
+* We should probably add lexeme counts from DBnary as well. These are a closer comparator to Wikidata lexemes since different parts of speech are represented as different lexemes in Wikidata.  We don't think that words with the same part of speech and different etymologies are represented as different lexemes in Wikidata. (We could presumably check this by looking for duplicates.)
+
+* This table was compiled by hand. We should write a SPARQL query to extract the data from both graphs.
+
+* Add translation counts
+
+* Change DBnary lexeme counts to only count lexemes with senses. This should remove lexemes that are only inflectional forms. Similarly for DBnary page counts. Even though there are Wikidata lexemes also without senses, we don't think it makes sense to exclude lexemes without senses from the Wikidata counts, because these should not be inflectional forms.
