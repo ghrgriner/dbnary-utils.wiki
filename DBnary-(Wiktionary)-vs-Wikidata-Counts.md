@@ -37,6 +37,12 @@ This is a compilation of the counts on the [DBnary dashboard](https://kaiko.geta
 
 L Wd = Lexemes (Wikidata); P DBn = Pages (DBnary); S DBn = Senses (DBnary); S Wd = Senses (Wikidata); RS = Ratio (S Wd / S DBn); RLP = Ratio (L Wd / P DBn)
 
+## Discussion
+
+Most languages have only a fraction of the senses in Wikidata as in DBnary (Wiktionary). However, a few languages (Danish, Portuguese, Norwegian) have more senses in Wikidata.
+
+For some of the languages where the relative proportion is low, the number of senses is high. For example, using a somewhat arbitrary cut-off of 20,000 senses and limiting to the 28 Wiktionaries extracted to DBnary, there are 9 languages where the Wikidata count is more that the cut-off and 22 where the DBnary count is more than the cut-off. Of non-DBnary languages, two more in Wikidata exceed the 20k cut-off: Aragonese and Basque.
+
 ### Future work?
 
 * We should probably add lexeme counts from DBnary as well. These are a closer comparator to Wikidata lexemes since different parts of speech are represented as different lexemes in Wikidata.  We don't think that words with the same part of speech and different etymologies are represented as different lexemes in Wikidata. (We could presumably check this by looking for duplicates.)
