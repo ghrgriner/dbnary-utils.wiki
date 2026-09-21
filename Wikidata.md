@@ -14,11 +14,11 @@ At this point, we recommend readers read the Wikidata documentation for lexicogr
 
 ### Wikidata structure points of emphasis
 
-Lexemes can be entered in a large number of language. Wikidata lexemes have an identifier that starts with 'L' followed by a numeric id. A lexeme is for a single language and part of speech, so searching for 'bunt' among lexemes returns [the English noun (L331042)](https://www.wikidata.org/wiki/Lexeme:L331042), [the English verb (L317517)](https://www.wikidata.org/wiki/Lexeme:L317517), [the German adjective (L344002)](https://www.wikidata.org/wiki/Lexeme:L344002), etc. The ids for senses and forms of the lexeme are derived by adding '-Sn' and '-Fn' where 'n' is a number. Note that this 'n' is permanent. If 'L123-S1' and 'L123-S2' are created, and then 'L123-S1' is deleted,
-the id for 'L123-S2' does not change. This seems beneficial over Wiktionary where senses usually don't have a permanent id. Hence, senses are identified in each DBnary version by their sequence, but this sequence number can change if the position in the sequence changes. 
+Lexemes can be entered in a large number of language. Wikidata lexemes have an identifier that starts with 'L' followed by a numeric id. A lexeme is for a single language and part of speech, so searching for 'bunt' among lexemes returns [the English noun (L331042)](https://www.wikidata.org/wiki/Lexeme:L331042), [the English verb (L317517)](https://www.wikidata.org/wiki/Lexeme:L317517), [the German adjective (L344002)](https://www.wikidata.org/wiki/Lexeme:L344002), etc. The ids for senses and forms of the lexeme are derived by adding '-Sn' and '-Fn' to the lexeme id where 'n' is a number. Note that this 'n' is permanent. If 'L123-S1' and 'L123-S2' are created, and then 'L123-S1'
+is deleted, the id for 'L123-S2' does not change. This seems beneficial over Wiktionary where senses usually don't have a permanent id. Hence, senses are identified in each DBnary version by their sequence, but this sequence number can change if the position in the sequence changes. 
 
 Having things other than glosses or a text description of the sense as identifiers can be beneficial because minor changes can be made to the text descriptions without breaking references to the sense. For example, we have evaluated translation completion of a few thousand specific senses. Since we were interested in translation completion, we identified these senses in their English Wiktionary using the gloss text
-of the translation table entry. To re-run the analysis on a subsequent month, we must deal with the fact that the gloss text may have changed. And in fact, a surprising number of these texts do change monthly (TBD: share stats). A Wiktionary `senseid` [template exists](https://en.wiktionary.org/wiki/Template:senseid) that users can use to tag a sense, and this sense id can be listed to in the translation table entries, but in practice this is rare (in the English Wiktionary).
+of the translation table entry. To re-run the completion analysis on a subsequent month, we must deal with the fact that the gloss text may have changed. And in fact, a surprising number of these texts do change monthly (TBD: share stats). A Wiktionary `senseid` [template exists](https://en.wiktionary.org/wiki/Template:senseid) that users can use to tag a sense, and this sense id can be used in the translation table entries, but in practice this is rare (in the English Wiktionary).
 
 Translations can be added to each sense (linking to senses of lexemes of other languages). Synonyms (senses of other lexemes) can be added to each sense, and the same is true for other 'nym' relations. In Wiktionary, synonyms are usually underspecified. That is, a synonym might link from a lexical entry or sense to a page. Perhaps the link to the correct lexical entry can be reasonably inferred (e.g., by considering part of speech), but linking to senses is usually not trivial, unless the lexical entry has only one sense.
 
@@ -26,7 +26,7 @@ Wikidata has usage examples. However, it does not italicize, bold, or otherwise 
 markers from its examples, but the markers are in the source Wiktionaries (at least for the Wiktionaries we are familiar with). 
 (TBD: does it also have author-written usage examples or only citations? TBD: does it have a property for the translation of the usage example?)
 
-Only CC0 data may be uploaded to Wikidata. This facilates re-use of Wikidata lexemes, but it limits what, if anything, can be extracted from the Wiktionaries and inserted into Wikidata since the Wiktionaries have CC-BY-SA licenses.
+Only CC0 data may be uploaded to Wikidata. This facilitates re-use of Wikidata data, but it limits what, if anything, can be extracted from the Wiktionaries and inserted into Wikidata since the Wiktionaries have CC-BY-SA licenses.
 
 There is no functionality that we are aware of like the Wiktionary:Thesaurus project in the English-language Wiktionary.
 
@@ -43,7 +43,7 @@ Wikimedia Foundation employees have indicated various aspects of the growth rate
 
 ### Wiktionary Uptake
 
-Official use in the English-language Wiktionary is [prohibited, with a few exceptions](https://en.wiktionary.org/wiki/Wiktionary:Wikidata_policy). We're not sure what the policy is in other Wiktionaries and whether other Wiktionaries use Wikidata.
+Official use of Wikidata in the English-language Wiktionary is [prohibited, with a few exceptions](https://en.wiktionary.org/wiki/Wiktionary:Wikidata_policy). The only use we're aware of is Wikidata concept ids (and not lexeme ids) are used as the sense id in translation table entries for countries and planets. See [here](https://en.wiktionary.org/wiki/Wiktionary_talk:Wikidata#A first experiment) for details. We're not sure what the policies are in other Wiktionaries and whether other Wiktionaries use Wikidata.
 
 Wikidata use in a Wiktionary can take several forms. One form would be in the Wiktionary page actively extracts data from Wikidata when the page is loaded. Another way the data might be used is that data from Wikidata might be copied into the wikitext of a page in Wiktionary.
-Use in the first way would be easy to quantify, while use in the second way would not.
+Use in the first way would be easy to quantify and detect, while use in the second way would not.
