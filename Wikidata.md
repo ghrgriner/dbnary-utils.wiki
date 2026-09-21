@@ -43,7 +43,7 @@ Wikimedia Foundation employees have indicated various aspects of the growth rate
 
 ### Wiktionary Uptake
 
-Official use of Wikidata in the English-language Wiktionary is [prohibited, with a few exceptions](https://en.wiktionary.org/wiki/Wiktionary:Wikidata_policy). The only use we're aware of is Wikidata concept ids (and not lexeme ids) are used as the sense id in translation table entries for countries and planets. See [here](https://en.wiktionary.org/wiki/Wiktionary_talk:Wikidata#A first experiment) for details. We're not sure what the policies are in other Wiktionaries and whether other Wiktionaries use Wikidata.
+Official use of Wikidata in the English-language Wiktionary is [prohibited, with a few exceptions](https://en.wiktionary.org/wiki/Wiktionary:Wikidata_policy). The only use we're aware of is Wikidata concept ids (and not lexeme ids) are used as the sense id in translation table entries for countries and planets. See [here](https://en.wiktionary.org/wiki/Wiktionary_talk:Wikidata#A_first_experiment) for details. We're not sure what the policies are in other Wiktionaries and whether other Wiktionaries use Wikidata.
 
 Wikidata use in a Wiktionary can take several forms. One form would be in the Wiktionary page actively extracts data from Wikidata when the page is loaded. Another way the data might be used is that data from Wikidata might be copied into the wikitext of a page in Wiktionary.
 Use in the first way would be easy to quantify and detect, while use in the second way would not.
