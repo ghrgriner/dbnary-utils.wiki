@@ -12,31 +12,32 @@ At this point, we recommend readers read the Wikidata documentation, as we will 
 * [Support for Wiktionary](https://www.wikidata.org/wiki/Wikidata:Wiktionary) and the page it links to at https://www.wikidata.org/wiki/User:Rua/Wikidata_for_Wiktionarians.
 * TBD: find page with motivating examples
 
-Lexemes can be entered in a large number of language. A lexeme is for a single language. Wikidata lexemes have an identifier that
-starts with 'L' followed by a numeric id. The ids for senses and forms of the lexeme are derived by adding '-Sn' and '-Fn' where 'n' is a number. Note that this number if permanent. If 'L123-S1' and 'L123-S2' are created, and then 'L123-S1' is deleted, the id for 'L123-S2'
-does not change. This seems beneficial over Wiktionary where senses usually don't have a permanent id. Hence, senses are identified in each DBnary version by their sequence, but this sequence number can change if the position in the sequence changes. 
+Lexemes can be entered in a large number of language. A lexeme is for a single language and part of speech, so searching for 'bunt' among lexemes returns [the English noun](https://www.wikidata.org/wiki/Lexeme:L331042), [the English verb](https://www.wikidata.org/wiki/Lexeme:L317517), [the German adjective](https://www.wikidata.org/wiki/Lexeme:L344002), etc. all as separate lexemes. Wikidata lexemes
+have an identifier that starts with 'L' followed by a numeric id. The ids for senses and forms of the lexeme are derived by adding '-Sn' and '-Fn' where 'n' is a number. Note that this 'n' is permanent. If 'L123-S1' and 'L123-S2' are created, and then 'L123-S1' is deleted,
+the id for 'L123-S2' does not change. This seems beneficial over Wiktionary where senses usually don't have a permanent id. Hence, senses are identified in each DBnary version by their sequence, but this sequence number can change if the position in the sequence changes. 
 
-Translations can be added to each sense (linking to senses of lexemes of other languages). Synonyms (senses of other lexemes) can be added to each sense, and the same is true for other 'nym' relations. In Wiktionary, synonyms are usually underspecified. That is, a synonym might link from a lexical entry or sense to a page. Perhaps he link to a linkical entry can be reasonably inferred, but linking to senses is usually not trivial, unless the lexical entry has only one sense.
+Translations can be added to each sense (linking to senses of lexemes of other languages). Synonyms (senses of other lexemes) can be added to each sense, and the same is true for other 'nym' relations. In Wiktionary, synonyms are usually underspecified. That is, a synonym might link from a lexical entry or sense to a page. Perhaps the link to a linkical entry can be reasonably inferred (e.g., by considering part of speech), but linking to senses is usually not trivial, unless the lexical entry has only one sense.
+
+Only CC0 data may be uploaded to Wikidata. This facilates re-use of Wikidata lexemes, but it limits what, if anything, can be extracted from the Wiktionaries and inserted into Wikidata since the Wiktionaries have CC-BY-SA licenses.
 
 There is no functionality that we are aware of like the Wiktionary:Thesaurus project in the English-language Wiktionary.
 
-Only CC0 data may be uploaded to Wikidata. This facilates re-use of Wikidata lexemes, but it limits what, if anything, can be extracted from the Wiktionaries and inserted into Wikidata.
+Wikidata has usage examples. However, it does not italicize, bold, or otherwise mark the lexeme in the example. DBnary also removes such
+markers from its examples, but the markers are in the source Wiktionaries (at least for the Wiktionaries we are familiar with). 
+(TBD: does it also have author-written usage examples or only citations? TBD: does it have a property for the translation of the usage example?)
 
-Wikidata has usage examples. However, it does not italicize, bold, or otherwise mark the lexeme in the example. (TBD: does it also have author-written usage examples or only citations? TBD: does it have a property for the translation of the usage example?)
-
-For the most part, Wikidata has less lexical data than the Wiktionaries. For most languages, a lot less. See [here](DBnary-(Wiktionary)-vs-Wikidata-Counts) for some counts. 
+For the most part, Wikidata has less lexical data than the Wiktionaries. For most languages, a lot less. See [here](DBnary-(Wiktionary)-vs-Wikidata-Counts) for some counts. Although most languages have only a fraction of the senses in Wikidata as in DBnary (Wiktionary), a small number of languages (Danish, Portuguese, Norwegian) have more senses in Wikidata. For some of the languages where the relative proportion is low, the number of senses is high. For example, using a somewhat arbitrary cut-off of 20,000 senses and limiting to the 28 Wiktionaries extracted to DBnary, there are 9 languages where the Wikidata count is more that the cut-off and 22 where the DBnary count is more than the cut-off. When including other languages (those where the Wiktionary is not extracted to DBnary), two more in Wikidata exceed the 20k cut-off: Aragonese and Basque.
 
 The dump files from Wikidata can be downloaded, just like those from Wikipedia and Wiktionary. Fortunately, the lexeme data is separate, as
 the dump file size (in September 2026) ranges between 0.5 and 1.5 G, depending on the format. This is for lexemes in all languages. For comparison, the English-language Wiktionary for the same month is 1.9 G.
 
 It's good that the lexemes are offered as a separate download than the rest of the Wikidata, as the all-Wikidata downloads are much larger (103G - 254 G).
 
-Wikimedia Foundation employees have indicated various aspects of the growth rate of Wikidata are not sustainable. See [Sarabadani's proposal](https://www.wikidata.org/wiki/User:ASarabadani_(WMF)/Growth_of_databases_of_Wikidata) and the [Mass-editing policy proposal by Pintscher, et al](https://www.wikidata.org/wiki/Wikidata:Requests_for_comment/Mass-editing_policy). This raises questions to us about its future, especially since it seems the lexical data content is pretty low currently compared to Wiktionary. 
+Wikimedia Foundation employees have indicated various aspects of the growth rate of Wikidata are not sustainable. See [Sarabadani's proposal](https://www.wikidata.org/wiki/User:ASarabadani_(WMF)/Growth_of_databases_of_Wikidata) and the [mass-editing policy proposal by Pintscher, et al](https://www.wikidata.org/wiki/Wikidata:Requests_for_comment/Mass-editing_policy). This raises questions to us about its future, especially since as noted above the relative lexical data content is pretty low currently compared to Wiktionary. Authors should also keep this in mind if they are presented with the argument that size considerations in Wiktionary are irrelevant because [Wiktionary is not paper](https://en.wiktionary.org/wiki/WT:NOT) because it's also true that 'Wikidata is not paper' but Wikidata is encountering very real resource constraints.
 
 ### Wiktionary Uptake
 
 Official use in the English-language Wiktionary is [prohibited, with a few exceptions](https://en.wiktionary.org/wiki/Wiktionary:Wikidata_policy). We're not sure what the policy is in other Wiktionaries and whether other Wiktionaries use Wikidata.
 
-We observe
-Wikidata use in a Wiktionary can take several forms. One form would be in the Wiktionary page actively extracts data from Wiktionary when the page is loaded. Another way the data might be used is that data might be copied into the wikitext of a page. Use in the first way would be 
-easy to quantify, while use in the second way would not.
+Wikidata use in a Wiktionary can take several forms. One form would be in the Wiktionary page actively extracts data from Wikidata when the page is loaded. Another way the data might be used is that data from Wikidata might be copied into the wikitext of a page in Wiktionary.
+Use in the first way would be easy to quantify, while use in the second way would not.
