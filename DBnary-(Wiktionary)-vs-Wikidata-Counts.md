@@ -47,8 +47,8 @@ For some of the languages where the relative proportion is low, the number of se
 
 * We should probably add lexeme counts from DBnary as well. These are a closer comparator to Wikidata lexemes since different parts of speech are represented as different lexemes in Wikidata.  We don't think that words with the same part of speech and different etymologies are represented as different lexemes in Wikidata. (We could presumably check this by looking for duplicates.)
 
-* This table was compiled by hand. We should write a SPARQL query to extract the data from both graphs.
+* This table was compiled by hand. We could write a SPARQL query to extract the data from both graphs. This shouldn't be too difficult as the queries used to generate [statistics provided on the Wikidata website](https://www.wikidata.org/wiki/Wikidata:Lexicographical_data/Statistics/Counts_of_various_things_by_language) are also provided. However, we found when attempting to run test queries that queries timed out or returned otherwise errors for all endpoints (WDQS, PetScan, TABernacle). We might need to download the lexeme data and run the query against our own database to avoid this.
 
-* Add translation counts
+* Add translation counts. This is easy for DBnary. For Wikidata, this should be easy with a query, but see previous bullet about queries timing out.
 
 * Change DBnary lexeme counts to only count lexemes with senses. This should remove lexemes that are only inflectional forms. Similarly for DBnary page counts. Even though there are Wikidata lexemes also without senses, we don't think it makes sense to exclude lexemes without senses from the Wikidata counts, because these should not be inflectional forms.
