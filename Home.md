@@ -8,7 +8,7 @@ Recommended reading order:
   * [Translations](Extraction-of-translations)
   * [Lexical entries and senses](Extraction-of-lexical-entries-and-senses)
   * [Pages (vocables)](Extraction-of-pages-(vocables))
-  * [Wiktionary:Thesaurus / Wikisaurus (English Wiktionary only)](Wiktionary:Thesaurus-or-Wikisaurus)
+  * [Wiktionary:Thesaurus / Wikisaurus (English Wiktionary only)](https://github.com/ghrgriner/dbnary-utils/wiki/Wiktionary:Thesaurus-or-Wikisaurus)
 * Wikidata
   * [Wikidata](Wikidata)
   * [DBnary (Wiktionary) vs Wikidata counts](DBnary-(Wiktionary)-vs-Wikidata-Counts)
