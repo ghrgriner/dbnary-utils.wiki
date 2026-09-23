@@ -109,7 +109,7 @@ the SPARQL results as `nodeID://bNNNNNNN` where 'NNNNNNN' is a unique number.
 They exist because the items are values of the `lexical_relation` attribute on
 four (non-blank) lexical entries. The only attributes on each of the blank nodes
 is their `rdf:type` and `ontolex:canonicalForm`. The following is an excerpt
-from the turtle file for one of the entries ...
+from the Turtle file for one of the entries ...
 
     deu:lol__Abkürzung__1
         ...
@@ -118,8 +118,13 @@ from the turtle file for one of the entries ...
                               "lol*, LOL"@de ]
                             ]
 
-The turtle file indicates that only 7 lexical entries have the `vartrans:lexicalRel`
-predicate. The reason for the count difference is the same for the other
+The Turtle file indicates that only 7 lexical entries have the `vartrans:lexicalRel`
+predicate. Note that even though the range of `ontolex:canonicalForm` 
+is `ontolex:Form` the blank node defined in the Turtle file that is the
+object of this property does not have this `rdf:type` property set, 
+and in fact there are no blank nodes in the database of type `ontolex:Form`.
+
+The reason for the count difference is the same for the other
 languages. The number for those languages are larger, so we don't list
 them out, but we ran queries to check the properties for these blank
 nodes (and also a query replacing `?s ?p ?e` below by `?e ?p ?o`) and they
@@ -137,6 +142,31 @@ and have the `canonical_form` attribute.
         ?s ?p ?e.
     }
     GROUP BY ?p
+
+Finally, this query gives all the items in the database that have a blank node as an object.
+
+    SELECT ?type (COUNT(DISTINCT ?s) AS ?blankCount)
+    WHERE {
+        ?s a ?type .
+        FILTER (isBlank(?s))
+    }
+    GROUP BY ?type
+
+Running it indicates we don't have to worry about blank nodes when counting `dbnary:Page`,
+`ontolex:Form`, `ontolex:LexicalSense` items.
+
+Note that there are a number of blank nodes in the database with no type assigned. 
+
+     SELECT ?p, count(*) WHERE {
+         ?node ?p ?o .
+         OPTIONAL { ?node rdf:type ?type }
+         FILTER (!bound(?type))
+     }
+     GROUP BY ?p
+
+The above query returns 26 million node x property combinations.
+24 million of these are nodes with the property `rdf:value`.  Inspecting the first few lines of the Italian DBnary Turtle file suggests these
+are primarily values of the attributes `skos:definition` and `skos:example` for senses.
 
 ## Comments
 
