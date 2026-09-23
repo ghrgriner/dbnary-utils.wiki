@@ -64,3 +64,27 @@ The query below matches the dashboard counts by counting pages in the database (
     }
     GROUP BY ?g
     ORDER BY ?g
+
+### Counts of pages with lexical entries
+
+The below query gives the count and percentage of pages that describe lexical entries.
+
+    SELECT ?g
+           ?nPages
+           ?nPagesDescLexEnt
+           (ROUND( ?nPagesDescLexEnt * 1000 / ?nPages) / 10.0 as ?pctPagesDescLexEnt) 
+    WHERE {
+        SELECT ?g
+               (COUNT(?p) as ?nPages)
+               (COUNT(IF(?descLexEnt, ?p, UNDEF)) as ?nPagesDescLexEnt)
+        WHERE {
+            GRAPH ?g { 
+                ?p a dbnary:Page
+                BIND(EXISTS { ?p dbnary:describes ?lexent .
+                              ?lexent a ontolex:LexicalEntry
+                            } as ?descLexEnt)
+                     }
+        }
+        GROUP BY ?g
+    }
+    ORDER BY ?pctPagesDescLexEnt
