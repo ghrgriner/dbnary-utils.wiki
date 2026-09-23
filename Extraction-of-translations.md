@@ -22,6 +22,10 @@ The overall translation counts can be obtained from the following query:
     GROUP BY ?g
     ORDER BY ?g
 
+The next three queries and maybe all four queries can be combined
+to a single query since they all are just counting a partition
+of the target language. (TBD: but very low priority, might not do.)
+
 Counts by language can be obtained as expected:
 
     SELECT ?g ?lg (COUNT(*) as ?count)
@@ -37,8 +41,7 @@ Counts by language can be obtained as expected:
     GROUP BY ?g ?lg
     ORDER BY ?g ?lg
 
-Counts for 'other' should be obtainable from the following query.
-The query times out, but it can probably be reworked to run.
+Counts for 'other' can be obtained as follows:
 
     SELECT ?g (COUNT(*) as ?count)
     WHERE {
@@ -61,7 +64,8 @@ equals the total translations for only seven languages. (The total is the
 For example, for Serbo-Croatian, the sum of the individual languages + other equals 173, 
 while the total translations is 180. Inspecting the extractor code indicates that
 the 'other' category does not count translations when the target language is not present.
-These can be counted as follows:
+
+These counts of translations with missing target language can be obtained as follows:
 
     SELECT ?g count(*)
     WHERE {
@@ -79,6 +83,12 @@ English Wiktionary page for 'bird', there is an translation entry for
 'Cypriot Greek', for which Wiktionary uses a language code of 'el-cyp'.
 However, there is no 'Cypriot Greek' in the lexvo codeset used in DBnary.
 
+For dataset versions prior to '20200701', the sum of individual languages
+and 'other' equals the value in 'mul'. Interested users will have to
+inspect the code or ask the author if they want to know if 'other'
+previously counted the missing values or if translations with missing target
+language simply weren't output.
+
 ## Comments
 
 * Translations from English to other languages recorded in the 'Translations' section of the page are counted. Translations from foreign language entries to English are not counted.
@@ -87,3 +97,6 @@ However, there is no 'Cypriot Greek' in the lexvo codeset used in DBnary.
 delimit sets of translation and qualifier templates would probably be better than nothing.
 
 * Language information is redundantly specified in a translation table entry. (We call a 'translation table entry' the content between the '{{trans-top}}' and '{{trans-bottom}}' parameter which creates a box that can be expanded to give all the translations for a given gloss.) The language is specified usually next to the bullet in plain text. For example, the 'German' row in the translation table entry for one sense of 'light bulb' is '* German: {{t+|de|Glühbirne|f}}, {{t+|de|Glühlampe|f}}, {{t+|de|Birne|f}}'. DBnary ignores the plain text language name next to the bullet. Note that the text next to the bullet also sometimes contains information other than the language, such as the script for languages where more than one script is used, and this is also ignored by the extractor.
+
+* All the only counts stored in the 'stats' datasets for translation languages are displayed in the dashboard. A user who wants historical
+  counts for other languages will need to download the archived datasets for analysis.
