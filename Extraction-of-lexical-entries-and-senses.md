@@ -202,9 +202,9 @@ these that have a lexical sense:
     }
     ORDER BY ?pctLexEntsWSense
 
-[Results](https://kaiko.getalp.org/sparql?default-graph-uri=&query=SELECT+%3Fg%0D%0A+++++++%3FnLexEnts%0D%0A+++++++%3FnLexEntsWSense%0D%0A+++++++%28ROUND%28+%3FnLexEntsWSense+*+1000+%2F+%3FnLexEnts%29+%2F+10.0+as+%3FpctLexEntsWSense%29+%0D%0AWHERE+%7B%0D%0A++++SELECT+%3Fg%0D%0A++++++++++%28COUNT%28%3Fle%29+as+%3FnLexEnts%29%0D%0A++++++++++%28COUNT%28IF%28%3FhasSense%2C+%3Fle%2C+UNDEF%29%29+as+%3FnLexEntsWSense%29%0D%0A++++WHERE+%7B%0D%0A+++++++GRAPH+%3Fg+%7B+%0D%0A+++++++++++%3Fle+a+ontolex%3ALexicalEntry%0D%0A+++++++++++BIND%28EXISTS+%7B+%3Fle+ontolex%3Asense+%3Fs%0D%0A+++++++++++++++++++++++%7D+as+%3FhasSense%29%0D%0A++++++++++++++++%7D%0D%0A+++%7D%0D%0A+++GROUP+BY+%3Fg%0D%0A%7D%0D%0AORDER+BY+%3FpctLexEntsWSense&format=text%2Fhtml&timeout=0&signal_void=on)
+[Results (run query)](https://kaiko.getalp.org/sparql?default-graph-uri=&query=SELECT+%3Fg%0D%0A+++++++%3FnLexEnts%0D%0A+++++++%3FnLexEntsWSense%0D%0A+++++++%28ROUND%28+%3FnLexEntsWSense+*+1000+%2F+%3FnLexEnts%29+%2F+10.0+as+%3FpctLexEntsWSense%29+%0D%0AWHERE+%7B%0D%0A++++SELECT+%3Fg%0D%0A++++++++++%28COUNT%28%3Fle%29+as+%3FnLexEnts%29%0D%0A++++++++++%28COUNT%28IF%28%3FhasSense%2C+%3Fle%2C+UNDEF%29%29+as+%3FnLexEntsWSense%29%0D%0A++++WHERE+%7B%0D%0A+++++++GRAPH+%3Fg+%7B+%0D%0A+++++++++++%3Fle+a+ontolex%3ALexicalEntry%0D%0A+++++++++++BIND%28EXISTS+%7B+%3Fle+ontolex%3Asense+%3Fs%0D%0A+++++++++++++++++++++++%7D+as+%3FhasSense%29%0D%0A++++++++++++++++%7D%0D%0A+++%7D%0D%0A+++GROUP+BY+%3Fg%0D%0A%7D%0D%0AORDER+BY+%3FpctLexEntsWSense&format=text%2Fhtml&timeout=0&signal_void=on)
 
-There is a very wide range of percentage of lexical entries with at least one sense.
+There is a very wide range of percentage of lexical entries with at least one sense. Polish has almost all of its lexical entries with a sense (all but one). Although we previously noted that German and Russian do not, we think, have inflectional forms extracted as entries, the percentage of lexical entries with senses are 73.8% and 96.4%, respectively. We're not sure if some inflectional forms slipped through or if there is some other reason for entries without senses. The languages with the lowest proportion of lexical entries with a sense are Serbo-Croatian (16.4%) and Swedish (21.3%). English is in the middle at 63.8%.
 
 ### Counts of lexical senses
 
