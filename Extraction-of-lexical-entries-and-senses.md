@@ -63,6 +63,8 @@ Thesaurus pages in the English-language Wiktionary result in objects of type `db
 
 ## Dashboard counts
 
+### Counts of lexemes / lexical entries
+
 The dashboard counts for 'Lexemes' counts lexical entries only in the 'same-language' lexica (i.e., lexica whose names end in `dbnary_dataset`).
 
 The query below matches the dashboard counts by counting lexical entries in the database (rather than by querying the pre-computed counts). The 'other-language' counts in the 'exolex' datasets / graphs are also included as separate rows in this query. A caveat is the (new this month) Estonian data are in the graph `http://kaiko.getalp.org/dbnary/` instead of `http:kaiko.getalp.org/dbnary/est`. And similarly for the 'exolex' Estonian data.
