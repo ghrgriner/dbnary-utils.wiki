@@ -22,10 +22,15 @@ The overall translation counts can be obtained from the following query:
     GROUP BY ?g
     ORDER BY ?g
 
-TBD: counts by language. This will be something like this, but need to figure out what is being counted for 'Chinese' and the other cases where the language mentioned in the dashboard might refer to a language family.
+Counts by language can be obtained as expected:
 
     SELECT ?g ?lg (COUNT(*) as ?count)
     WHERE {
+        VALUES ?lg { lexvo:tur lexvo:rus lexvo:por
+                     lexvo:jpn lexvo:ita lexvo:fra 
+                     lexvo:eng lexvo:deu lexvo:ell
+                     lexvo:fin
+                   }
         GRAPH ?g { ?t a dbnary:Translation;
                       dbnary:targetLanguage ?lg}
     }
