@@ -55,3 +55,12 @@ It's hard to tell if these are included or not. We checked four German pages: 'F
 ### Dashboard counts
 
 The dashboard counts count the same-language graph. Recall these do include (English language) thesaurus-only pages.
+
+The query below matches the dashboard counts by counting pages in the database (rather than by querying the pre-computed counts). The 'other-language' counts in the 'exolex' datasets / graphs are also included as separate rows in this query. A caveat is the (new this month) Estonian data are in the graph http://kaiko.getalp.org/dbnary/ instead of http:kaiko.getalp.org/dbnary/est. And similarly for the 'exolex' Estonian data.
+
+    SELECT ?g (COUNT(*) as ?count)
+    WHERE {
+        GRAPH ?g { ?s a dbnary:Page }
+    }
+    GROUP BY ?g
+    ORDER BY ?g
