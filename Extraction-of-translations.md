@@ -73,6 +73,12 @@ These can be counted as follows:
     GROUP BY ?g
     ORDER BY ?g
 
+It looks like the missing target language arises when the Wiktionary
+language code cannot be mapped to a lexvo code. For example, in the
+English Wiktionary page for 'bird', there is an translation entry for
+'Cypriot Greek', for which Wiktionary uses a language code of 'el-cyp'.
+However, there is no 'Cypriot Greek' in the lexvo codeset used in DBnary.
+
 ## Comments
 
 * Translations from English to other languages recorded in the 'Translations' section of the page are counted. Translations from foreign language entries to English are not counted.
