@@ -98,5 +98,5 @@ delimit sets of translation and qualifier templates would probably be better tha
 
 * Language information is redundantly specified in a translation table entry. (We call a 'translation table entry' the content between the '{{trans-top}}' and '{{trans-bottom}}' parameter which creates a box that can be expanded to give all the translations for a given gloss.) The language is specified usually next to the bullet in plain text. For example, the 'German' row in the translation table entry for one sense of 'light bulb' is '* German: {{t+|de|Glühbirne|f}}, {{t+|de|Glühlampe|f}}, {{t+|de|Birne|f}}'. DBnary ignores the plain text language name next to the bullet. Note that the text next to the bullet also sometimes contains information other than the language, such as the script for languages where more than one script is used, and this is also ignored by the extractor.
 
-* All the only counts stored in the 'stats' datasets for translation languages are displayed in the dashboard. A user who wants historical
+* The only counts stored in the 'stats' datasets for translation languages are displayed in the dashboard. A user who wants historical
   counts for other languages will need to download the archived datasets for analysis.
