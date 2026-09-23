@@ -158,8 +158,11 @@ Finally, this query gives all the items in the database that have a blank node a
     }
     GROUP BY ?type
 
-Running it indicates we don't have to worry about blank nodes when counting `dbnary:Page`,
-`ontolex:Form`, `ontolex:LexicalSense` items.
+Running it indicates a large number of `ontolex:LexicalEntry` items and a small
+number of other items: `vcard:voice` (n=2), `vcard:internet` (n=2), `vcard:work` (n=2),
+`owl:Class` (n=198), `owl:Restriction` (n=207). The important fact for our purposes
+is we don't have to worry about blank nodes when counting `dbnary:Page`,
+`ontolex:Form`, or `ontolex:LexicalSense` items.
 
 Note that there are a number of blank nodes in the database with no type assigned. 
 
