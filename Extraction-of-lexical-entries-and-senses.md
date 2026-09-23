@@ -16,7 +16,7 @@ The manuscript linked above states that French lexical data is only extracted fr
 Note that half of the lexica returned have names ending in `dbnary_dataset` and the other half have names ending in `dbnary_exolex_dataset`.
 It is the latter half that have the lexical entries from other languages.
 
-The below query gets the lexical entry counts for each lexicon (for the lexica with entries).
+The below query gets the lexical entry counts for each lexicon (for the lexica with entries). Note that this doesn't always match the counts in the dashboard (see section below).
 
     SELECT ?lexicon
         (count(?e) as ?ce)
@@ -61,9 +61,82 @@ Returning to only the English Wiktionary, sense attributes for each lexical entr
 
 Thesaurus pages in the English-language Wiktionary result in objects of type `dbnary:Page`, not lexical entries. See TBD for details.
 
-## Dashboard Counts
+## Dashboard counts
 
 The dashboard counts for 'Lexemes' counts lexical entries only in the 'same-language' lexica (i.e., lexica whose names end in `dbnary_dataset`).
+
+This query matches the dashboard counts by counting lexical entries in the database (rather than by querying the pre-computed counts). The 'other-language' counts in the 'exolex' datasets / graphs are also included as separate rows in this query.
+
+    Select ?g count(*) as ?count
+    where {
+        Graph ?g { ?s a ontolex:LexicalEntry}
+    }
+    group by ?g
+    order by ?g
+
+A caveat is the (new this month) Estonian data are in the graph `http://kaiko.getalp.org/dbnary/` instead of `http:kaiko.getalp.org/dbnary/est`. And similarly for the 'exolex' Estonian data.
+
+Counts of lexical entries in the `lime:lexicon` items can be obtained with this query:
+
+    SELECT ?lexicon
+           (count(?e) as ?ce)
+    WHERE {
+        ?e a ontolex:LexicalEntry.
+        ?lexicon lime:entry ?e.
+    }
+    GROUP BY ?lexicon
+
+Currently (September 2026) running the above query gives smaller counts for five 
+languages compared to the dashboard (English, French, Italian, German, Japanese).
+
+We checked the German data (since the counts had the smallest difference of n=7) using
+this query:
+
+    SELECT  ?s ?p ?e
+    FROM <http://kaiko.getalp.org/dbnary/deu>
+    WHERE {
+        VALUES ?lexicon {dbnary-deu:___de_dbnary_dataset}
+        ?e a ontolex:LexicalEntry. 
+        FILTER NOT EXISTS {
+            ?lexicon lime:entry ?e
+        }
+        ?s ?p ?e.
+    }
+
+This shows that the 7 lexical entries not in the lexicon are blank nodes
+(i.e., nodes that don't have an IRI assigned). These entries appear in
+the SPARQL results as `nodeID://bNNNNNNN` where 'NNNNNNN' is a unique number.
+They exist because the items are values of the `lexical_relation` attribute on
+four (non-blank) lexical entries. The only attributes on each of the blank nodes
+is their `rdf:type` and `ontolex:canonicalForm`. The following is an excerpt
+from the turtle file for one of the entries ...
+
+    deu:lol__Abkürzung__1
+        ...
+        vartrans:lexicalRel [ rdf:type               ontolex:LexicalEntry;
+                              ontolex:canonicalForm  [ ontolex:writtenRep
+                              "lol*, LOL"@de ]
+                            ]
+
+The turtle file indicates that only 7 lexical entries have the `vartrans:lexicalRel`
+predicate. The reason for the count difference is the same for the other
+languages. The number for those languages are larger, so we don't list
+them out, but we ran queries to check the properties for these blank
+nodes (and also a query replacing `?s ?p ?e` below by `?e ?p ?o`) and they
+indicate that the blank nodes are values of the `lexical_relation` attribute
+and have the `canonical_form` attribute.
+
+    SELECT  ?p, count(*)
+    FROM <http://kaiko.getalp.org/dbnary/deu>
+    WHERE {
+        VALUES ?lexicon {dbnary-deu:___de_dbnary_dataset}
+        ?e a ontolex:LexicalEntry. 
+        FILTER NOT EXISTS {
+            ?lexicon lime:entry ?e
+        }
+        ?s ?p ?e.
+    }
+    GROUP BY ?p
 
 ## Comments
 
