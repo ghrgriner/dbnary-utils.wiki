@@ -4,8 +4,14 @@ How are pages extracted? What are the dashboard counts of vocables (=pages) coun
 
 Pages are represented as items of type `dbnary:Page`. This has changed since the 2015 manuscript. At that time they were items of type `dbnary:Vocable`, which was a subclass of `LexicalEntry`. The dashboard still calls them 'Vocables' in the bar graph legends, but these are counts of `dbnary:Page` items.
 
-Pages are items in the database if (1) they contain a `LexicalEntry`; or (2) they are a page in the `Wiktionary:Thesaurus` project (English Wiktionary only). In case (1), the page has attribute `dbnary:describes`. The values of this attribute are the lexical entries extracted. In case (1), it looks like the page is placed in the graphs(s) depending on whether the language of the entry is the Wikipedia language or not.
-For example, consider 'bunt' in the English Wikipedia. This has English entries, so `dbnary-eng:bunt` is `dbnary:Page` item in the same-language graph <kaiko.getalp.org/dbnary/eng> and it has other-language entries, so `dbnary-eng:bunt` is `dbnary:Page` item in the other-language graph <kaiko.getalp.org/dbnary/eng_exolex>. The English-language entries from (2) have pages put into the same-language graph.
+Items of type `dbnary:Page` are created (1) from Wiktionary pages that contain a `LexicalEntry`; or (2) the item is the object of a 'nym' relationship; or (3) from Wiktionary pages in the `Wiktionary:Thesaurus` project (English Wiktionary only). In case (1), the page has attribute `dbnary:describes`. The values of this attribute are the lexical entries extracted.
+
+In case (1) and (2), it looks like the page is placed in the graphs(s) depending on whether the language of the entry is the Wikipedia language or not.
+For example, consider 'bunt' in the English Wikipedia. This has English entries, so `dbnary-eng:bunt` is `dbnary:Page` item in the same-language graph <kaiko.getalp.org/dbnary/eng> and it has other-language entries, so `dbnary-eng:bunt` is `dbnary:Page` item in the other-language graph <kaiko.getalp.org/dbnary/eng_exolex>. The English-language entries from (3) have pages put into the same-language graph.
+
+For an example of case (3), consider the German word 'Altersstil'. This is listed as a hypernym on the German Wiktionary page for [Stil](https://de.wiktionary.org/wiki/Stil),
+but Altersstil does not itself have a German Wiktionary page. Nevertheless, the item
+`dbnary-deu:Altersstil` item exists in the database of type `dbnary:Page`.
 
 The naming convention for items of this type is simple. Pages in the main namespace (i.e., having the URL `http://en.wiktionary.org/wiki/foo`) have item name `dbnary-eng:foo` and the URI for this item is `http://kaiko.getalp.org/dbnary/eng/foo`. Spaces in the page name are converted to underscores if necessary. We've not sure about other special characters. For the thesaurus pages, the page `https://en.wiktionary.org/wiki/Thesaurus/foo` is also represented by an item with name `dbnary-eng:foo`. If a page exists in both the main namespace and the thesaurus, only one page item exists. It will have the properties from both the main namespace page and thesaurus page.
 
@@ -88,3 +94,9 @@ The below query gives the count and percentage of pages that describe lexical en
         GROUP BY ?g
     }
     ORDER BY ?pctPagesDescLexEnt
+
+Running the query shows there percentage of pages that describe lexical entries varies
+widely by language, with a low of 50.5% (German) and a high of 100% (Indonesian, Latin, Turkish) with six other languages above 99%. It's possible that these percentage 
+differences are due to differences in the extractors used for the various Wiktionaries.
+In any case, we have not looked into this, as we consider the page counts to be of
+less interest than counts of lexemes, senses, and translations.
