@@ -65,7 +65,7 @@ Thesaurus pages in the English-language Wiktionary result in objects of type `db
 
 The dashboard counts for 'Lexemes' counts lexical entries only in the 'same-language' lexica (i.e., lexica whose names end in `dbnary_dataset`).
 
-This query matches the dashboard counts by counting lexical entries in the database (rather than by querying the pre-computed counts). The 'other-language' counts in the 'exolex' datasets / graphs are also included as separate rows in this query.
+The query below matches the dashboard counts by counting lexical entries in the database (rather than by querying the pre-computed counts). The 'other-language' counts in the 'exolex' datasets / graphs are also included as separate rows in this query. A caveat is the (new this month) Estonian data are in the graph `http://kaiko.getalp.org/dbnary/` instead of `http:kaiko.getalp.org/dbnary/est`. And similarly for the 'exolex' Estonian data.
 
     Select ?g count(*) as ?count
     where {
@@ -74,7 +74,7 @@ This query matches the dashboard counts by counting lexical entries in the datab
     group by ?g
     order by ?g
 
-A caveat is the (new this month) Estonian data are in the graph `http://kaiko.getalp.org/dbnary/` instead of `http:kaiko.getalp.org/dbnary/est`. And similarly for the 'exolex' Estonian data.
+### Dashboard counts sometimes do not match counts of lexical entries in lexica
 
 Counts of lexical entries in the `lime:lexicon` items can be obtained with this query:
 
@@ -122,12 +122,14 @@ The Turtle file indicates that only 7 lexical entries have the `vartrans:lexical
 predicate. Note that even though the range of `ontolex:canonicalForm` 
 is `ontolex:Form` the blank node defined in the Turtle file that is the
 object of this property does not have this `rdf:type` property set, 
-and in fact there are no blank nodes in the database of type `ontolex:Form`.
+and in fact there are no blank nodes in the database of type `ontolex:Form` (see
+below for more complete discussion).
 
-The reason for the count difference is the same for the other
-languages. The number for those languages are larger, so we don't list
-them out, but we ran queries to check the properties for these blank
-nodes (and also a query replacing `?s ?p ?e` below by `?e ?p ?o`) and they
+The reason for the count difference between the dashboard and lexica is the same for the other
+languages. The numbers for those languages are larger, so we didn't
+inspect each item, but we ran queries of the form below to check the
+properties for these blank nodes (and also queries replacing `?s ?p ?e` 
+below by `?e ?p ?o`) and they
 indicate that the blank nodes are values of the `lexical_relation` attribute
 and have the `canonical_form` attribute.
 
@@ -142,6 +144,8 @@ and have the `canonical_form` attribute.
         ?s ?p ?e.
     }
     GROUP BY ?p
+
+### Other blank nodes in the database
 
 Finally, this query gives all the items in the database that have a blank node as an object.
 
@@ -165,12 +169,13 @@ Note that there are a number of blank nodes in the database with no type assigne
      GROUP BY ?p
 
 The above query returns 26 million node x property combinations.
-24 million of these are nodes with the property `rdf:value`.  Inspecting the first few lines of the Italian DBnary Turtle file suggests these
+24 million of these are nodes with the property `rdf:value`.  Inspecting the
+first few lines of the Italian DBnary Turtle file suggests these
 are primarily values of the attributes `skos:definition` and `skos:example` for senses.
 
 ## Comments
 
-* Comparing the dashboard 'Lexeme' counts between Wiktionaries should be done with caution, because inflectional forms may or may not be pages in the Wiktionary, which means they may or may not become lexical entries. The same caveat applies to any counts of the `exolex` datasets.
+* Comparing the dashboard 'Lexeme' counts between Wiktionaries should be done with caution, because inflectional forms may or may not become lexical entries. The same caveat applies to any counts of the `exolex` datasets.
 
 * Comparing the DBnary dashboard 'Lexeme' counts with Wikidata lexeme counts should be done with caution for the same reason, as the inflectional forms will be grouped under one lexeme in Wikidata.
 
