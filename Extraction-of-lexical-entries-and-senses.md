@@ -178,6 +178,34 @@ The above query returns 26 million node x property combinations.
 first few lines of the Italian DBnary Turtle file suggests these
 are primarily values of the attributes `skos:definition` and `skos:example` for senses.
 
+### Counts and percentages of lexical entries with at least one lexical sense
+
+The below query gives the total counts of lexical entries and the number and proportion of
+these that have a lexical sense:
+
+    SELECT ?g
+           ?nLexEnts
+           ?nLexEntsWSense
+           (ROUND( ?nLexEntsWSense * 1000 / ?nLexEnts) / 10.0 as ?pctLexEntsWSense) 
+    WHERE {
+        SELECT ?g
+              (COUNT(?le) as ?nLexEnts)
+              (COUNT(IF(?hasSense, ?le, UNDEF)) as ?nLexEntsWSense)
+        WHERE {
+           GRAPH ?g { 
+               ?le a ontolex:LexicalEntry
+               BIND(EXISTS { ?le ontolex:sense ?s
+                           } as ?hasSense)
+                    }
+       }
+       GROUP BY ?g
+    }
+    ORDER BY ?pctLexEntsWSense
+
+[Results](https://kaiko.getalp.org/sparql?default-graph-uri=&query=SELECT+%3Fg%0D%0A+++++++%3FnLexEnts%0D%0A+++++++%3FnLexEntsWSense%0D%0A+++++++%28ROUND%28+%3FnLexEntsWSense+*+1000+%2F+%3FnLexEnts%29+%2F+10.0+as+%3FpctLexEntsWSense%29+%0D%0AWHERE+%7B%0D%0A++++SELECT+%3Fg%0D%0A++++++++++%28COUNT%28%3Fle%29+as+%3FnLexEnts%29%0D%0A++++++++++%28COUNT%28IF%28%3FhasSense%2C+%3Fle%2C+UNDEF%29%29+as+%3FnLexEntsWSense%29%0D%0A++++WHERE+%7B%0D%0A+++++++GRAPH+%3Fg+%7B+%0D%0A+++++++++++%3Fle+a+ontolex%3ALexicalEntry%0D%0A+++++++++++BIND%28EXISTS+%7B+%3Fle+ontolex%3Asense+%3Fs%0D%0A+++++++++++++++++++++++%7D+as+%3FhasSense%29%0D%0A++++++++++++++++%7D%0D%0A+++%7D%0D%0A+++GROUP+BY+%3Fg%0D%0A%7D%0D%0AORDER+BY+%3FpctLexEntsWSense&format=text%2Fhtml&timeout=0&signal_void=on)
+
+There is a very wide range of percentage of lexical entries with at least one sense.
+
 ### Counts of lexical senses
 
 The query below matches the dashboard counts by counting lexical senses in the database (rather than by querying the pre-computed counts).
