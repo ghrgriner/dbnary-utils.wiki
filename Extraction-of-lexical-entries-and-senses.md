@@ -178,6 +178,17 @@ The above query returns 26 million node x property combinations.
 first few lines of the Italian DBnary Turtle file suggests these
 are primarily values of the attributes `skos:definition` and `skos:example` for senses.
 
+### Counts of lexical senses
+
+The query below matches the dashboard counts by counting lexical senses in the database (rather than by querying the pre-computed counts).
+
+    SELECT ?g (COUNT(*) as ?count)
+    WHERE {
+        GRAPH ?g { ?s a ontolex:LexicalEntry}
+    }
+    GROUP BY ?g
+    ORDER BY ?g
+
 ## Comments
 
 * Comparing the dashboard 'Lexeme' counts between Wiktionaries should be done with caution, because inflectional forms may or may not become lexical entries. The same caveat applies to any counts of the `exolex` datasets.
