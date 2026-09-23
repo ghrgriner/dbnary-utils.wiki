@@ -7,7 +7,7 @@ Pages are represented as items of type `dbnary:Page`. This has changed since the
 Items of type `dbnary:Page` are created (1) from Wiktionary pages that contain a `LexicalEntry`; or (2) the item is the object of a 'nym' relationship; or (3) from Wiktionary pages in the `Wiktionary:Thesaurus` project (English Wiktionary only). In case (1), the page has attribute `dbnary:describes`. The values of this attribute are the lexical entries extracted.
 
 In case (1) and (2), it looks like the page is placed in the graphs(s) depending on whether the language of the entry is the Wikipedia language or not.
-For example, consider 'bunt' in the English Wikipedia. This has English entries, so `dbnary-eng:bunt` is `dbnary:Page` item in the same-language graph <kaiko.getalp.org/dbnary/eng> and it has other-language entries, so `dbnary-eng:bunt` is `dbnary:Page` item in the other-language graph <kaiko.getalp.org/dbnary/eng_exolex>. The English-language entries from (3) have pages put into the same-language graph.
+For example, consider 'arm' in the English Wiktionary. This has English entries, so `dbnary-eng:arm` is a `dbnary:Page` item in the same-language graph <kaiko.getalp.org/dbnary/eng> and it has other-language entries, so `dbnary-eng:arm` is a `dbnary:Page` item in the other-language graph <kaiko.getalp.org/dbnary/eng_exolex>. The English-language entries from (3) have pages put into the same-language graph.
 
 For an example of case (3), consider the German word 'Altersstil'. This is listed as a hypernym on the German Wiktionary page for [Stil](https://de.wiktionary.org/wiki/Stil),
 but Altersstil does not itself have a German Wiktionary page. Nevertheless, the item
