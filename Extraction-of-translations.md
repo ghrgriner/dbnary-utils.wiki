@@ -11,6 +11,19 @@ The language of the translation is extracted from the first template parameter. 
 
 If the Wiktionary page has a lot of translations, the translations (usually for the whole page) are moved to a new Wiktionary page for performance reasons. The new page name ends in '/translations'. Translations from this other page are extracted when the 'see translation subpage' template is encountered. To avoid double-counting, the translation only from a specific section of the page are extracted. If the 'section link' template is encountered, templates are extracted from a user-specified page (which need not have the page name 'headword/translations').
 
+## Counts in dashboard
+
+The overall translation counts can be obtained from the following query:
+
+    SELECT ?g (COUNT(*) as ?count)
+    WHERE {
+        GRAPH ?g { ?t a dbnary:Translation}
+    }
+    GROUP BY ?g
+    ORDER BY ?g
+
+TBD: counts by language
+
 ## Comments
 
 * Translations from English to other languages recorded in the 'Translations' section of the page are counted. Translations from foreign language entries to English are not counted.
