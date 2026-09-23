@@ -11,7 +11,7 @@ appears to be Wiktionary dependent).
 
 The manuscript linked above states that French lexical data is only extracted from the French-language Wiktionary, but this appears to no longer be true. Instead, it looks like for each extracted Wiktionary two lexica are created. One lexicon has lexical entries for the language of the Wiktionary. The other lexicon (sometimes) has lexical entries for other languages. We say 'sometimes' because for 13 of the Wiktionaries, the second lexicon has no lexical entries even in cases when the Wiktionary has foreign-language entries. The below query (given on the [Online Access page](https://kaiko.getalp.org/about-dbnary/online-access/)) returns the (currently) 56 lexica in the database.
 
-    select distinct ?lexicon where {?lexicon a lime:Lexicon}
+    SELECT DISTINCT ?lexicon WHERE {?lexicon a lime:Lexicon}
 
 Note that half of the lexica returned have names ending in `dbnary_dataset` and the other half have names ending in `dbnary_exolex_dataset`.
 It is the latter half that have the lexical entries from other languages.
@@ -19,7 +19,7 @@ It is the latter half that have the lexical entries from other languages.
 The below query gets the lexical entry counts for each lexicon (for the lexica with entries). Note that this doesn't always match the counts in the dashboard (see section below).
 
     SELECT ?lexicon
-        (count(?e) as ?ce)
+        (COUNT(?e) as ?ce)
     WHERE {
         ?e a ontolex:LexicalEntry.
         ?lexicon lime:entry ?e.
@@ -69,16 +69,16 @@ The dashboard counts for 'Lexemes' counts lexical entries only in the 'same-lang
 
 The query below matches the dashboard counts by counting lexical entries in the database (rather than by querying the pre-computed counts). The 'other-language' counts in the 'exolex' datasets / graphs are also included as separate rows in this query. A caveat is the (new this month) Estonian data are in the graph `http://kaiko.getalp.org/dbnary/` instead of `http:kaiko.getalp.org/dbnary/est`. And similarly for the 'exolex' Estonian data.
 
-    Select ?g count(*) as ?count
-    where {
+    SELECT ?g (COUNT(*) as ?count)
+    WHERE {
         Graph ?g { ?s a ontolex:LexicalEntry}
     }
-    group by ?g
-    order by ?g
+    GROUP BY ?g
+    ORDER BY ?g
 
 ### Dashboard counts sometimes do not match counts of lexical entries in lexica
 
-Counts of lexical entries in the `lime:lexicon` items can be obtained with this query:
+Counts of lexical entries in the `lime:Lexicon` items can be obtained with this query:
 
     SELECT ?lexicon
            (count(?e) as ?ce)
@@ -184,10 +184,24 @@ The query below matches the dashboard counts by counting lexical senses in the d
 
     SELECT ?g (COUNT(*) as ?count)
     WHERE {
-        GRAPH ?g { ?s a ontolex:LexicalEntry}
+        GRAPH ?g { ?s a ontolex:LexicalSense}
     }
     GROUP BY ?g
     ORDER BY ?g
+
+Note that as we expect, all lexical senses in the database are
+the object of a statement `?e ontolex:sense ?s` for some entry `?e`
+in a lexicon. That is, this query returns a count of 0:
+
+    SELECT  count(*)
+    WHERE {
+        ?s a ontolex:LexicalSense . 
+        FILTER NOT EXISTS {
+            ?e ontolex:sense ?s .
+            ?lexicon lime:entry ?e .
+            ?lexicon a lime:Lexicon .
+        }
+    }
 
 ## Comments
 
