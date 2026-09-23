@@ -37,6 +37,31 @@ Counts by language can be obtained as expected:
     GROUP BY ?g ?lg
     ORDER BY ?g ?lg
 
+Counts for 'other' should be obtainable from the following query.
+The query times out, but it can probably be reworked to run.
+
+    SELECT ?g (COUNT(*) as ?count)
+    WHERE {
+        VALUES ?lg { lexvo:tur lexvo:rus lexvo:por
+                     lexvo:jpn lexvo:ita lexvo:fra 
+                     lexvo:eng lexvo:deu lexvo:ell
+                     lexvo:fin
+                   }
+        GRAPH ?g { ?t a dbnary:Translation .
+                             FILTER NOT EXISTS { ?t dbnary:targetLanguage ?lg }
+                 }
+    }
+    GROUP BY ?g
+    ORDER BY ?g
+
+The bigger open issue with the translation counts is when selecting counts
+from the 'stats' graph, the sum of the individual languages + `other` 
+equals the expected total for only seven languages. (The expected total is the
+`mul` value in the legend for the bar chart which is identical to the graph total we produce in the first query.)
+
+For example, for Serbo-Croatian, the sum of the individual languages + other equals 173, 
+while the expected total is 180. (TBD: bug report)
+
 ## Comments
 
 * Translations from English to other languages recorded in the 'Translations' section of the page are counted. Translations from foreign language entries to English are not counted.
