@@ -42,25 +42,36 @@ The query times out, but it can probably be reworked to run.
 
     SELECT ?g (COUNT(*) as ?count)
     WHERE {
-        VALUES ?lg { lexvo:tur lexvo:rus lexvo:por
-                     lexvo:jpn lexvo:ita lexvo:fra 
-                     lexvo:eng lexvo:deu lexvo:ell
-                     lexvo:fin
-                   }
         GRAPH ?g { ?t a dbnary:Translation .
-                             FILTER NOT EXISTS { ?t dbnary:targetLanguage ?lg }
+                   OPTIONAL { ?t dbnary:targetLanguage ?lg }
+                   FILTER ( BOUND(?lg) && ?lg NOT IN (lexvo:tur, lexvo:rus, lexvo:por,
+                                                      lexvo:jpn, lexvo:ita, lexvo:fra,
+                                                      lexvo:eng, lexvo:deu, lexvo:ell, lexvo:fin))
                  }
     }
     GROUP BY ?g
     ORDER BY ?g
 
-The bigger open issue with the translation counts is when selecting counts
-from the 'stats' graph, the sum of the individual languages + `other` 
-equals the expected total for only seven languages. (The expected total is the
+Note that in the dashboard and in the pre-computed counts in the 
+'stats' graph, there is a 'missing' category not reported.
+That is, the sum of the individual languages + `other` 
+equals the total translations for only seven languages. (The total is the
 `mul` value in the legend for the bar chart which is identical to the graph total we produce in the first query.)
 
 For example, for Serbo-Croatian, the sum of the individual languages + other equals 173, 
-while the expected total is 180. (TBD: bug report)
+while the total translations is 180. Inspecting the extractor code indicates that
+the 'other' category does not count translations when the target language is not present.
+These can be counted as follows:
+
+    SELECT ?g count(*)
+    WHERE {
+        GRAPH ?g {
+           ?t a dbnary:Translation
+           FILTER NOT EXISTS {?t dbnary:targetLanguage ?l }
+        }
+    }
+    GROUP BY ?g
+    ORDER BY ?g
 
 ## Comments
 
