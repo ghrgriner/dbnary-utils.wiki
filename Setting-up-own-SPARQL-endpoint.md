@@ -11,9 +11,10 @@ Instructions from an internet web search were pretty straightforward.
 `/opt/apache-jena-6.2.0/` and `/opt/apache-jena-fuseki-6.2.0`.
 
 3. Make a folder to put the database in. I named the folder `dbn`. 
-   If you installed the programs into `/opt` as root, make sure it 
-   is writable by whatever (non-root) account you will run the server
-   as. The server should not be run as root. 
+   If you installed the programs into `/opt` as root, make sure the
+   folder to put the database in is writable by whatever (non-root)
+   account you will run the data loader and server as. Neither of
+   these should run as root. 
 
     `> mkdir /opt/apache-jena-fuseki-6.2.0/dbn`
 
