@@ -41,7 +41,7 @@ Instructions from an internet web search were pretty straightforward.
 
 * The [Development](https://kaiko.getalp.org/about-dbnary/development/) page on the
   DBnary website has advanced user instructions that include installing a server
-  and mirroring DBnary data. However, the links were broken. (TBD: bug report).
+  and mirroring DBnary data. However, the links were broken. (Bug report has been filed.)
   This is one reason I didn't bother setting up default prefixes in my server
   or loading the Turtle files into named graphs. I assume these details would be
   available in the instructions for setting up a mirror once the links are fixed.
