@@ -1,0 +1,85 @@
+I set up my own SPARQL endpoint for DBnary to a limited extent.
+Some findings are documented here.
+
+I used Apache Jena Fuseki server on a laptop running Debian 13 (trixie).
+
+Instructions from an internet web search were pretty straightforward.
+
+1. Install latest OpenJDK from Debian repositories
+
+2. Download and install both Apache Jena Fuseki (the server) and Apache Jena. The latter has the program needed to load the Turtle files. I installed the tar files into
+`/opt/apache-jena-6.2.0/` and `/opt/apache-jena-fuseki-6.2.0`.
+
+3. Make a folder to put the database in.
+
+    `mkdir /opt/apache-jena-fuseki-6.2.0/dbn`
+
+4. Run the program to load the Turtle file(s)
+
+    `# Inside directory /opt/apache-jena-fuseki-6.2.0`
+    `../apache-jena-6.2.0/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
+
+5. Create a directory to hold runtime information. It looks like the Apache
+   documentation suggests `/etc/fuseki`, but since I was a single user, I just 
+   put a folder in my home directory.
+   
+    `export FUSESKI_BASE=~/fuseki/run`
+
+6. Run the server. I think the last parameter can be a name of the user's choosing.
+   It doesn't need to match anything in the Turtle files for example. I chose
+   'dbnary' for consistency with the public DBnary endpoint.
+
+    `./fuseki-server --loc=dbn /dbnary`
+
+7. Open a web browser at [http://localhost:3030](http://localhost:3030)    
+
+## Comments
+
+* The initial load went pretty fast so I decided to load for all the languages the
+  `dbnary_ontolex.ttl`, `dbnary_statistics.ttl`, and `dbnary_lime.ttl`. I had assumed
+  I had enough disk space but received warnings about running out of space on loading
+  and stopped the load. I think the load was on schedule to finish pretty fast, probably
+  in less than an hour. I had 35G free to begin with and the ttl files were 13G unzipped.
+  I then decided to only load the Italian files. These were 138M unzipped. The database
+  folder after I loaded the files used 467M.
+
+* I did not configure any default prefixes in the database. Any queries I ran, I added
+  a PREFIX statement.
+
+* I did not load the Turtle files into a named graph. The public DBnary endpoint has a
+  number of named graphs, two for each Wiktionary, and some others. The name of the
+  graph can be specified when running `tdbloader`.
+
+* I ran some queries that lasted a long time. There did not appear to be any way to
+  abort the query from the web server interface, so I used CTRL-C on the server process.
+
+* The public DBnary endpoint is more forgiving when the SPARQL does not conform to
+  the standard. Some queries that were copied from the public endpoint
+  did not run until I aligned them to the standard. Two points of note were: (1)
+  aliases of count statements must be in parentheses: `select ?g (COUNT(*) as ?count) ...`.
+  On the public endpoint there is an example query that starts
+  `Select ?g ?p count(?p) as ?count` and this runs on the public endpoint.
+  (2) when output is counted, variables not counted should be in the 'group by' clauses.
+  The public endpoint has a query: `SELECT count(?t) , ?l WHERE {...}` with no GROUP BY.
+
+* Once I fixed my code for the above 2 issues, TSV file output still gave blank counts, 
+  but the other output formats (JSON, XML, CSV) gave output.
+
+* It might make sense to run the fuseki server as read-only.
+
+* I ran some simple queries, and then found the issue mentioned elsewhere where not
+all the lexical entries were in the `lime:lexicon` and I switched to the public
+endpoint to investigate this. From there, I was able to get all the queries I wanted
+running on the public endpoint and stopped testing with my own endpoint. However, my
+own endpoint might still be useful for running Wikidata queries (on the lexeme graph
+only).
+
+* The paper by Fahl et al [1] was useful in presenting the server options. This paper
+  also made it clear that setting up a local SPARQL endpoint for the whole Wikidata
+  was not feasible without additional hardware which I have no intention of acquiring.
+  We did not see instructions online for setting up a server only with the lexeme
+  Turtle file.
+
+### References
+
+[1] Fahl W, Holzheit T, Westerinen A, et al. [Getting and hosting your own copy of Wikidata](https://wikidataworkshop.github.io/2022/papers/Wikidata_Workshop_2022_paper_4558.pdf). Wikidata '22: Wikidata workshop at ISWC 2022. 
