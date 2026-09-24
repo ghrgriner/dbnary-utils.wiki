@@ -10,7 +10,10 @@ Instructions from an internet web search were pretty straightforward.
 2. Download and install both Apache Jena Fuseki (the server) and Apache Jena. The latter has the program needed to load the Turtle files. I installed the tar files into
 `/opt/apache-jena-6.2.0/` and `/opt/apache-jena-fuseki-6.2.0`.
 
-3. Make a folder to put the database in.
+3. Make a folder to put the database in. I named the folder `dbn`. 
+   If you installed the programs into `/opt` as root, make sure it 
+   is writable by whatever (non-root) account you will run the server
+   as. The server should not be run as root. 
 
     `> mkdir /opt/apache-jena-fuseki-6.2.0/dbn`
 
@@ -20,9 +23,9 @@ Instructions from an internet web search were pretty straightforward.
 
     `> ../apache-jena-6.2.0/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
 
-5. Create a directory to hold runtime information. It looks like the Apache
-   documentation suggests `/etc/fuseki`, but since I was a single user, I just 
-   put a folder in my home directory.
+5. Create a directory to hold runtime information that is writable. It looks
+   like the Apache documentation suggests `/etc/fuseki`, but since I was a
+   single user, I just put a folder in my home directory.
    
     `> export FUSESKI_BASE=~/fuseki/run`
 
