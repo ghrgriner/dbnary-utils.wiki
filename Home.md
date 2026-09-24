@@ -12,3 +12,4 @@ Recommended reading order:
 * Wikidata
   * [Wikidata](Wikidata)
   * [DBnary (Wiktionary) vs Wikidata counts](DBnary-(Wiktionary)-vs-Wikidata-Counts)
+* [Setting up own SPARQL endpoint](Setting-up-own-SPARQL-endpoint)
