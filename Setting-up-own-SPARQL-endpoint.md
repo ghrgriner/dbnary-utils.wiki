@@ -12,34 +12,42 @@ Instructions from an internet web search were pretty straightforward.
 
 3. Make a folder to put the database in.
 
-    `mkdir /opt/apache-jena-fuseki-6.2.0/dbn`
+    `> mkdir /opt/apache-jena-fuseki-6.2.0/dbn`
 
 4. Run the program to load the Turtle file(s)
 
     `# Inside directory /opt/apache-jena-fuseki-6.2.0`
-    `../apache-jena-6.2.0/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
+
+    `> ../apache-jena-6.2.0/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
 
 5. Create a directory to hold runtime information. It looks like the Apache
    documentation suggests `/etc/fuseki`, but since I was a single user, I just 
    put a folder in my home directory.
    
-    `export FUSESKI_BASE=~/fuseki/run`
+    `> export FUSESKI_BASE=~/fuseki/run`
 
 6. Run the server. I think the last parameter can be a name of the user's choosing.
    It doesn't need to match anything in the Turtle files for example. I chose
    'dbnary' for consistency with the public DBnary endpoint.
 
-    `./fuseki-server --loc=dbn /dbnary`
+    `> ./fuseki-server --loc=dbn /dbnary`
 
 7. Open a web browser at [http://localhost:3030](http://localhost:3030)    
 
 ## Comments
 
+* The [Development](https://kaiko.getalp.org/about-dbnary/development/) page on the
+  DBnary website has advanced user instructions that include installing a server
+  and mirroring DBnary data. However, the links were broken. (TBD: bug report).
+  This is one reason I didn't bother setting up default prefixes in my server
+  or loading the Turtle files into named graphs. I assume these details would be
+  available in the instructions for setting up a mirror once the links are fixed.
+
 * The initial load went pretty fast so I decided to load for all the languages the
-  `dbnary_ontolex.ttl`, `dbnary_statistics.ttl`, and `dbnary_lime.ttl`. I had assumed
-  I had enough disk space but received warnings about running out of space on loading
-  and stopped the load. I think the load was on schedule to finish pretty fast, probably
-  in less than an hour. I had 35G free to begin with and the ttl files were 13G unzipped.
+  `dbnary_ontolex.ttl`, `dbnary_statistics.ttl`, and `dbnary_lime.ttl` files. I had
+  assumed I had enough disk space but received warnings about running out of space on
+  loading and stopped the load. I think the load was on schedule to finish pretty fast,
+  probably in 0.5-1 hour. I had 35G free to begin with and the ttl files were 13G unzipped.
   I then decided to only load the Italian files. These were 138M unzipped. The database
   folder after I loaded the files used 467M.
 
@@ -47,7 +55,7 @@ Instructions from an internet web search were pretty straightforward.
   a PREFIX statement.
 
 * I did not load the Turtle files into a named graph. The public DBnary endpoint has a
-  number of named graphs, two for each Wiktionary, and some others. The name of the
+  number of named graphs, two for each Wiktionary, and then some others. The name of the
   graph can be specified when running `tdbloader`.
 
 * I ran some queries that lasted a long time. There did not appear to be any way to
@@ -77,7 +85,7 @@ only).
 * The paper by Fahl et al [1] was useful in presenting the server options. This paper
   also made it clear that setting up a local SPARQL endpoint for the whole Wikidata
   was not feasible without additional hardware which I have no intention of acquiring.
-  We did not see instructions online for setting up a server only with the lexeme
+  I did not see instructions online for setting up a server only with the lexeme
   Turtle file.
 
 ### References
