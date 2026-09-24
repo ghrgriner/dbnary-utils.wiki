@@ -22,7 +22,7 @@ Instructions from an internet web search were pretty straightforward.
 
     `# Inside directory /opt/apache-jena-fuseki-6.2.0`
 
-    `> ../apache-jena-6.2.0/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
+    `> ../apache-jena-6.2.0/bin/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
 
 5. Create a directory to hold runtime information that is writable. It looks
    like the Apache documentation suggests `/etc/fuseki`, but since I was a
