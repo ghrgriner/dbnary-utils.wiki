@@ -7,6 +7,8 @@ require more configuration.
 I used Apache Jena Fuseki server on a laptop running Debian 13 (Trixie).
 Full computer specs are here (link TBD).
 
+## Setup
+
 The steps were as follows:
 
 1. Install latest OpenJDK from Debian repositories
@@ -20,7 +22,8 @@ installed the tar files into
    folder to put the database in is writable by whatever (non-root)
    account you will run the data loader and server as. Neither of
    these should run as root. Note that the location below deviates from
-   the recommendations. See recommended configuration [here](https://jena.apache.org/documentation/fuseki2/fuseki-layout.html).
+   the recommendations on the Apache Jena website [here](https://jena.apache.org/documentation/fuseki2/fuseki-layout.html).
+   (TBD: change my setup and this document to match recommendations?)
 
     `> mkdir /opt/apache-jena-fuseki-6.2.0/dbn`
 
