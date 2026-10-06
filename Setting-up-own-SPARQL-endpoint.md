@@ -24,19 +24,30 @@ Instructions from an internet web search were pretty straightforward.
 
     `> ../apache-jena-6.2.0/bin/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
 
-5. Create a directory to hold runtime information that is writable. It looks
+5.  Create the database stats (must be named `stats.opt`), then move the stats file to the directory specified by `--loc`. 
+    `> ../apache-jena-6.2.0/bin/tbd2.tdbstats --loc dbn > ~/stats.opt`
+
+6. Create a directory to hold runtime information that is writable. It looks
    like the Apache documentation suggests `/etc/fuseki`, but since I was a
    single user, I just put a folder in my home directory.
    
     `> export FUSESKI_BASE=~/fuseki/run`
 
-6. Run the server. I think the last parameter can be a name of the user's choosing.
+7. Run the server. I think the last parameter can be a name of the user's choosing.
    It doesn't need to match anything in the Turtle files for example. I chose
    'dbnary' for consistency with the public DBnary endpoint.
 
     `> ./fuseki-server --loc=dbn /dbnary`
 
-7. Open a web browser at [http://localhost:3030](http://localhost:3030)    
+8. Open a web browser at [http://localhost:3030](http://localhost:3030)    
+
+Note that steps (6) - (8) above are only necessary to run the Fuseki server.
+It's also possible to query the database using other methods. For example, 
+you can pass a file with a query to the command `tdb2.tdbquery`. Note
+that only one query at a time should be run with this command, even if the query is
+read-only. It's also possible to run commands against a Fuseki server
+using the command-line command `rsparql`. In this latter case, multiple
+queries can be run simultaneously.
 
 ## Comments
 
