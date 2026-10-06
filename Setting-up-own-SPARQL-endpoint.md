@@ -69,7 +69,7 @@ queries can be run simultaneously.
 * I found values were often blank in the 'Table' tab showing results when TSV output
   was selected. However, clicking on the 'Response' tab displays the results and downloading
   with this tab open gives a TSV file with the values populated. It looks like it is
-  boolean and numeric values that had this problem. I'm not sure if this was a problem
+  boolean and numeric values that have this problem. I'm not sure if this was a problem
   with our browser or the server software.
 
 ## Wikidata Comments
