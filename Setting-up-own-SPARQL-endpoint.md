@@ -4,8 +4,10 @@ Some findings are documented here. I set this up for personal access on
 my laptop. Setting up a server for production use by many users will presumably
 require more configuration.
 
+## Computing environment
+
 I used Apache Jena Fuseki server on a laptop running Debian 13 (Trixie).
-Full computer specs are here (link TBD).
+Full computer specs are [here](https://github.com/ghrgriner/wikidata-lexdata/wiki/Methods#Computing-environment).
 
 ## Setup
 
@@ -31,11 +33,11 @@ installed the tar files into
 
     `# Inside directory /opt/apache-jena-fuseki-6.2.0`
 
-    `> ../apache-jena-6.2.0/bin/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
+    `> ../apache-jena-6.2.0/bin/tdb2.tdbloader --loc dbn /path/to/my_data.ttl`
 
 5.  Create the database stats (must be named `stats.opt`), then move the stats file to the directory specified by `--loc`. 
 
-    `> ../apache-jena-6.2.0/bin/tbd2.tdbstats --loc dbn > ~/stats.opt`
+    `> ../apache-jena-6.2.0/bin/tdb2.tdbstats --loc dbn > ~/stats.opt`
 
 6. Create a directory to hold runtime information that is writable. It looks
    like the Apache documentation suggests `/etc/fuseki`, but since I was a
@@ -54,40 +56,58 @@ installed the tar files into
 8. Open a web browser at [http://localhost:3030](http://localhost:3030)    
 
 Note that steps (6) - (8) above are only necessary to run the Fuseki server.
-It's also possible to query the database using other methods. For example, 
-you can pass a file with a query to the command `tdb2.tdbquery`. Note
+It's also possible to query the database using other methods after steps (1)-(5). For example, 
+you can pass a file with a query to with the command `tdb2.tdbquery`. Note
 that only one query at a time should be run with this command, even if the query is
 read-only. It's also possible to run commands against a Fuseki server
 using the command-line command `rsparql`. In this latter case, multiple
 queries can be run simultaneously.
 
-## General Comments
+## General comments
 
-* I ran some queries that lasted a long time. There did not appear to be any way to
-  abort the query from the web server interface, so I used CTRL-C on the server process.
+* I ran some queries through the web interface that lasted a long time. There did not
+  appear to be any way to abort the query from the web server interface, so I used
+  CTRL-C on the server process.
 
 * I found values were often blank in the 'Table' tab showing results when TSV output
-  was selected. However, clicking on the 'Response' tab displays the results and downloading
+  was selected in the web interface. However, clicking on the 'Response' tab displays the results and downloading
   with this tab open gives a TSV file with the values populated. It looks like it is
   boolean and numeric values that have this problem. I'm not sure if this was a problem
   with our browser or the server software.
 
-## Wikidata Comments
+* I loaded the database using TDB2, but it looks like everything I did would work
+  similarly using TDB. See [here](https://jena.apache.org/documentation/tdb2/) for a comparison.
+
+* Apache Jena was easy to get working, but in hindsight, I might have been better off choosing
+  a different RDF store. QLever is in line to be the next engine for the Wikidata Query Service and 
+  Virtuoso Open-Source is the engine used by the public DBnary endpoint. Different database engines
+  have different extensions to SPARQL1.1. For example, QLever supports named queries with
+  a WITH statement (as does Blazegraph) and Wikidata example queries use this widely, while Apache
+  Jena has no such feature. If I were running QLever locally, I could use its advanced features
+  in local queries and share these without modification with the Wikidata community. Explain plan 
+  output and other optimization features will also vary by SPARQL engine, and it may make sense to 
+  prioritize proficiency in these for QLever.
+
+* Apache Jena has pretty thorough online documentation, but the documentation of its explain
+  plan output looks incomplete.  For example [this page](https://jena.apache.org/documentation/notes/sse.html)
+  has an empty 'SSE Grammar' section with only placeholder text.
+
+## Wikidata comments
 
 * The paper by Fahl et al [1] was useful in presenting the server options. This paper
-  also made it clear that setting up a local SPARQL endpoint for the whole Wikidata
+  also made it clear that setting up a local RDF data store for the whole Wikidata
   was not feasible without additional hardware which I have no intention of acquiring.
   I did not see instructions online for setting up a server only with the lexeme
   Turtle file, but I was able to load the Turtle files using the above steps without
   incident.
 
-* The database takes 35G on disk after loading and about 20 minutes to load and index (combined).
+* The database uses 35G on disk after loading and takes about 20 minutes to load and index (combined).
 
 * The Wikidata lexicographical data download is missing some properties that will likely
   be needed for analysis. For example, the labels for languages are not present in the
   download file. (TBD: did I check or just assume?) These missing properties can be
   extracted from the full database as Turtle files and then loaded into the local database.
-  See here [link TBD] for an example.
+  See [here](https://github.com/ghrgriner/wikidata-lexdata/blob/main/src/extract_P305_using_curl.sh) for an example script using curl.
 
 * After conducting various analyses using `tdb2.tdbquery`, I tried to start a Fuseki
   server for the same database. However, the server wouldn't start with the error:
@@ -98,7 +118,7 @@ queries can be run simultaneously.
   Turtle file described in the previous bullet as a TDB file. In any case, I deleted
   the database and re-created it.
 
-## DBnary Comments
+## DBnary comments
 
 * The [Development](https://kaiko.getalp.org/about-dbnary/development/) page on the
   DBnary website has advanced user instructions that include installing a server
@@ -138,6 +158,6 @@ running on the public endpoint and stopped testing with my own endpoint. However
 own endpoint might still be useful for running Wikidata queries (on the lexeme graph
 only).
 
-### References
+## References
 
 [1] Fahl W, Holzheit T, Westerinen A, et al. [Getting and hosting your own copy of Wikidata](https://wikidataworkshop.github.io/2022/papers/Wikidata_Workshop_2022_paper_4558.pdf). Wikidata '22: Wikidata workshop at ISWC 2022. 
