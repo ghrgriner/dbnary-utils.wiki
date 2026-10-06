@@ -1,20 +1,26 @@
-I set up my own SPARQL endpoint for DBnary to a limited extent.
-Some findings are documented here.
+I set up my own RDF database and SPARQL endpoint for working with Wikidata
+lexicographical data and for DBnary (the latter to a more limited extent).
+Some findings are documented here. I set this up for personal access on
+my laptop. Setting up a server for production use by many users will presumably
+require more configuration.
 
-I used Apache Jena Fuseki server on a laptop running Debian 13 (trixie).
+I used Apache Jena Fuseki server on a laptop running Debian 13 (Trixie).
+Full computer specs are here (link TBD).
 
-Instructions from an internet web search were pretty straightforward.
+The steps were as follows:
 
 1. Install latest OpenJDK from Debian repositories
 
-2. Download and install both Apache Jena Fuseki (the server) and Apache Jena. The latter has the program needed to load the Turtle files. I installed the tar files into
+2. Download and install both Apache Jena Fuseki (the server) and Apache Jena. I
+installed the tar files into
 `/opt/apache-jena-6.2.0/` and `/opt/apache-jena-fuseki-6.2.0`.
 
 3. Make a folder to put the database in. I named the folder `dbn`. 
    If you installed the programs into `/opt` as root, make sure the
    folder to put the database in is writable by whatever (non-root)
    account you will run the data loader and server as. Neither of
-   these should run as root. 
+   these should run as root. Note that the location below deviates from
+   the recommendations. See recommended configuration [here](https://jena.apache.org/documentation/fuseki2/fuseki-layout.html).
 
     `> mkdir /opt/apache-jena-fuseki-6.2.0/dbn`
 
@@ -25,6 +31,7 @@ Instructions from an internet web search were pretty straightforward.
     `> ../apache-jena-6.2.0/bin/tbd2.tdbloader --loc dbn /path/to/my_data.ttl`
 
 5.  Create the database stats (must be named `stats.opt`), then move the stats file to the directory specified by `--loc`. 
+
     `> ../apache-jena-6.2.0/bin/tbd2.tdbstats --loc dbn > ~/stats.opt`
 
 6. Create a directory to hold runtime information that is writable. It looks
@@ -33,9 +40,11 @@ Instructions from an internet web search were pretty straightforward.
    
     `> export FUSESKI_BASE=~/fuseki/run`
 
-7. Run the server. I think the last parameter can be a name of the user's choosing.
+7. Run the server. The last parameter can be a name of the user's choosing.
    It doesn't need to match anything in the Turtle files for example. I chose
-   'dbnary' for consistency with the public DBnary endpoint.
+   'dbnary' for consistency with the public DBnary endpoint. Note that the
+   server is read-only by default. The `--update` flag can be used to allow
+   updates.
 
     `> ./fuseki-server --loc=dbn /dbnary`
 
@@ -49,7 +58,44 @@ read-only. It's also possible to run commands against a Fuseki server
 using the command-line command `rsparql`. In this latter case, multiple
 queries can be run simultaneously.
 
-## Comments
+## General Comments
+
+* I ran some queries that lasted a long time. There did not appear to be any way to
+  abort the query from the web server interface, so I used CTRL-C on the server process.
+
+* I found values were often blank in the 'Table' tab showing results when TSV output
+  was selected. However, clicking on the 'Response' tab displays the results and downloading
+  with this tab open gives a TSV file with the values populated. It looks like it is
+  boolean and numeric values that had this problem. I'm not sure if this was a problem
+  with our browser or the server software.
+
+## Wikidata Comments
+
+* The paper by Fahl et al [1] was useful in presenting the server options. This paper
+  also made it clear that setting up a local SPARQL endpoint for the whole Wikidata
+  was not feasible without additional hardware which I have no intention of acquiring.
+  I did not see instructions online for setting up a server only with the lexeme
+  Turtle file, but I was able to load the Turtle files using the above steps without
+  incident.
+
+* The database takes 35G on disk after loading and about 20 minutes to load and index (combined).
+
+* The Wikidata lexicographical data download is missing some properties that will likely
+  be needed for analysis. For example, the labels for languages are not present in the
+  download file. (TBD: did I check or just assume?) These missing properties can be
+  extracted from the full database as Turtle files and then loaded into the local database.
+  See here [link TBD] for an example.
+
+* After conducting various analyses using `tdb2.tdbquery`, I tried to start a Fuseki
+  server for the same database. However, the server wouldn't start with the error:
+  "Unable to check TDB lock owner, the lock file contents appear to be for a TDB2 database. Please try loading this location as a TDB2 database". I manually removed the lock files and started Fuseki. I don't recall if
+  this was with the `--tdb2` flag which shouldn't be necessary, but no records
+  were found in the database. Some research suggested my database directory had files
+  both for a TDB and TDB2 database. I assume what happened is I had accidentally loaded the 
+  Turtle file described in the previous bullet as a TDB file. In any case, I deleted
+  the database and re-created it.
+
+## DBnary Comments
 
 * The [Development](https://kaiko.getalp.org/about-dbnary/development/) page on the
   DBnary website has advanced user instructions that include installing a server
@@ -73,9 +119,6 @@ queries can be run simultaneously.
   number of named graphs, two for each Wiktionary, and then some others. The name of the
   graph can be specified when running `tdbloader`.
 
-* I ran some queries that lasted a long time. There did not appear to be any way to
-  abort the query from the web server interface, so I used CTRL-C on the server process.
-
 * The public DBnary endpoint is more forgiving when the SPARQL does not conform to
   the standard. Some queries that were copied from the public endpoint
   did not run until I aligned them to the standard. Two points of note were: (1)
@@ -85,23 +128,12 @@ queries can be run simultaneously.
   (2) when output is counted, variables not counted should be in the 'group by' clauses.
   The public endpoint has a query: `SELECT count(?t) , ?l WHERE {...}` with no GROUP BY.
 
-* Once I fixed my code for the above 2 issues, TSV file output still gave blank counts, 
-  but the other output formats (JSON, XML, CSV) gave output.
-
-* It might make sense to run the fuseki server as read-only.
-
 * I ran some simple queries, and then found the issue mentioned elsewhere where not
 all the lexical entries were in the `lime:lexicon` and I switched to the public
 endpoint to investigate this. From there, I was able to get all the queries I wanted
 running on the public endpoint and stopped testing with my own endpoint. However, my
 own endpoint might still be useful for running Wikidata queries (on the lexeme graph
 only).
-
-* The paper by Fahl et al [1] was useful in presenting the server options. This paper
-  also made it clear that setting up a local SPARQL endpoint for the whole Wikidata
-  was not feasible without additional hardware which I have no intention of acquiring.
-  I did not see instructions online for setting up a server only with the lexeme
-  Turtle file.
 
 ### References
 
