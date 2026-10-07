@@ -19,31 +19,31 @@ The steps were as follows:
 installed the tar files into
 `/opt/apache-jena-6.2.0/` and `/opt/apache-jena-fuseki-6.2.0`.
 
-3. Make a folder to put the database in. I named the folder `dbn`. 
-   If you installed the programs into `/opt` as root, make sure the
-   folder to put the database in is writable by whatever (non-root)
-   account you will run the data loader and server as. Neither of
-   these should run as root. Note that the location below deviates from
-   the recommendations on the Apache Jena website [here](https://jena.apache.org/documentation/fuseki2/fuseki-layout.html).
-   (TBD: change my setup and this document to match recommendations?)
+3. Using whatever user you will run Fuseki as (not root!), set FUSEKI_BASE to a
+   directory (e.g., `~/fuseki/run`) and start the Fuseki server and then
+   shut it down. Starting the server will initialize a FUSEKI_BASE directory.
+   Then, move `~/fuseki/run` to `/opt/apache-jena-fuseki-6.2.0`, which is the
+   default location for FUSEKI_BASE in a stand-alone deployment. Any databases
+   you create can be added to the default location in `run/databases`. However,
+   note that databases can be installed in any directory and referred to using
+   the `--loc` parameter by path (when starting Fuseki or `tdb2.tdbquery`) but 
+   automatic detection of the databases won't occur. Once the folder has been
+   moved, unset FUSEKI_BASE (so that the default is used) or set FUSEKI_BASE
+   to the new location.
 
-    `> mkdir /opt/apache-jena-fuseki-6.2.0/dbn`
+4. Make a folder to put the database in. I named the folder `dbn` for DBnary and `wd` for Wikidata.
 
-4. Run the program to load the Turtle file(s)
+    `> mkdir /opt/apache-jena-fuseki-6.2.0/run/databases/dbn`
+
+5. Run the program to load the Turtle file(s)
 
     `# Inside directory /opt/apache-jena-fuseki-6.2.0`
 
-    `> ../apache-jena-6.2.0/bin/tdb2.tdbloader --loc dbn /path/to/my_data.ttl`
+    `> ../apache-jena-6.2.0/bin/tdb2.tdbloader --loc run/databases/dbn /path/to/my_data.ttl`
 
-5.  Create the database stats (must be named `stats.opt`), then move the stats file to the directory specified by `--loc`. 
+6.  Create the database stats (must be named `stats.opt`), then move the stats file to the directory specified by `--loc`. 
 
-    `> ../apache-jena-6.2.0/bin/tdb2.tdbstats --loc dbn > ~/stats.opt`
-
-6. Create a directory to hold runtime information that is writable. It looks
-   like the Apache documentation suggests `/etc/fuseki`, but since I was a
-   single user, I just put a folder in my home directory.
-   
-    `> export FUSESKI_BASE=~/fuseki/run`
+    `> ../apache-jena-6.2.0/bin/tdb2.tdbstats --loc run/databases/dbn > ~/stats.opt`
 
 7. Run the server. The last parameter can be a name of the user's choosing.
    It doesn't need to match anything in the Turtle files for example. I chose
@@ -51,12 +51,12 @@ installed the tar files into
    server is read-only by default. The `--update` flag can be used to allow
    updates.
 
-    `> ./fuseki-server --loc=dbn /dbnary`
+    `> ./fuseki-server --loc=run/databases/dbn /dbnary`
 
 8. Open a web browser at [http://localhost:3030](http://localhost:3030)    
 
-Note that steps (6) - (8) above are only necessary to run the Fuseki server.
-It's also possible to query the database using other methods after steps (1)-(5). For example, 
+Note that steps (7) - (8) above are only necessary to run the Fuseki server.
+It's also possible to query the database using other methods after steps (1)-(6). For example, 
 you can pass a file with a query to with the command `tdb2.tdbquery`. Note
 that only one query at a time should be run with this command, even if the query is
 read-only. It's also possible to run commands against a Fuseki server
