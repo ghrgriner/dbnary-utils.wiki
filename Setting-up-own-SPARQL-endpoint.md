@@ -11,7 +11,7 @@ Full computer specs are [here](https://github.com/ghrgriner/wikidata-lexdata/wik
 
 ## Setup
 
-The steps were as follows:
+The steps should be as follows:
 
 1. Install latest OpenJDK from Debian repositories
 
